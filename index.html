@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ran An | Personal Academic Portfolio</title>
+  <meta
+    name="description"
+    content="Personal academic portfolio of Ran An, undergraduate student at the Academy of AIAT, Xi'an Jiaotong-Liverpool University (Taicang), focused on Networking, Distributed Computing, and Data Science."
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">RA</span>
+        <span class="brand-text">Ran An</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">
+            Dark Mode
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Xi'an Jiaotong-Liverpool University &middot; Taicang Campus</p>
+          <h1>Ran An</h1>
+          <p class="subtitle">
+            Undergraduate Student in Data Science &amp; Distributed Systems
+          </p>
+          <p class="lead">
+            Academy of Artificial Intelligence and Advanced Computing (AIAT). Interested in
+            computer networks, distributed data processing (Hadoop &amp; Apache Spark),
+            applied machine learning, and full-stack software engineering.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore Projects</a>
+            <a class="btn btn-outline" href="#contact">Get in Touch</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Quick profile summary">
+          <div class="avatar-ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="96" height="96" role="img" aria-label="Monogram avatar">
+              <defs>
+                <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1b365d" />
+                  <stop offset="100%" stop-color="#0d9488" />
+                </linearGradient>
+              </defs>
+              <circle cx="60" cy="60" r="56" fill="url(#avatarGrad)" />
+              <text
+                x="60"
+                y="72"
+                text-anchor="middle"
+                fill="#ffffff"
+                font-size="38"
+                font-weight="700"
+                font-family="system-ui, -apple-system, sans-serif"
+              >RA</text>
+            </svg>
+          </div>
+          <dl class="quick-facts">
+            <div>
+              <dt>Affiliation</dt>
+              <dd>XJTLU Entrepreneur College (Taicang)</dd>
+            </div>
+            <div>
+              <dt>Focus Areas</dt>
+              <dd>Networking, Distributed Systems, ML</dd>
+            </div>
+            <div>
+              <dt>Coursework</dt>
+              <dd>CSI205TC Networking &amp; Distributed Computing</dd>
+            </div>
+            <div>
+              <dt>Hosted On</dt>
+              <dd>GitHub Pages (HTTPS / TLS)</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">01 / Profile</p>
+          <h2>About Me</h2>
+        </div>
+        <div class="about-grid">
+          <p>
+            I am an undergraduate student at Xi'an Jiaotong-Liverpool University (XJTLU),
+            passionate about building reliable networked applications and scalable data
+            pipelines. My studies combine computer networking fundamentals—from socket
+            programming and transport-layer protocols to packet-level analysis—with
+            distributed computing frameworks including Hadoop HDFS, MapReduce, and Apache Spark.
+          </p>
+          <p>
+            This static portfolio was designed and hand-coded in semantic HTML5, modern CSS3,
+            and vanilla JavaScript for deployment on GitHub Pages. Beyond serving as an academic
+            homepage, it acts as a live HTTPS endpoint for end-to-end network protocol analysis
+            using <code>nslookup</code>, <code>ping</code>, <code>tracert</code>, browser
+            DevTools, and Wireshark.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="education">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">02 / Academic Background</p>
+          <h2>Education &amp; Key Modules</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="card">
+            <div class="card-meta">2024 &ndash; Present &middot; Taicang, China</div>
+            <h3>Xi'an Jiaotong-Liverpool University (XJTLU)</h3>
+            <p class="card-sub">Academy of AI and Advanced Computing (AIAT)</p>
+            <ul class="bullet-list">
+              <li>
+                <strong>CSI205TC &mdash; Networking and Distributed Computing:</strong>
+                TCP/UDP socket programming, HTTP/DNS/TLS analysis, Wireshark packet inspection,
+                HDFS, Hadoop MapReduce, Apache Spark, and Spark MLlib.
+              </li>
+              <li>
+                <strong>AIP202TC &mdash; Machine Learning Foundations:</strong>
+                Supervised classification, regression, SVM kernels, ensemble methods, and model selection.
+              </li>
+              <li>
+                <strong>SOE206TC &amp; DTS Core Modules:</strong>
+                Software engineering workflows, relational databases, algorithms, and data visualization.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="section-tag">03 / Selected Work</p>
+            <h2>Coursework &amp; Engineering Projects</h2>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="networking" type="button">Networking</button>
+            <button class="filter-btn" data-filter="distributed" type="button">Distributed</button>
+            <button class="filter-btn" data-filter="ml" type="button">Machine Learning</button>
+          </div>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+          <article class="card project-card" data-category="networking">
+            <span class="pill">Networking</span>
+            <h3>TCP vs. UDP Video Streaming System</h3>
+            <p>
+              Python socket-based video streamer implementing length-prefixed TCP framing and
+              chunked UDP datagram delivery, benchmarked via Wireshark for latency, loss, and throughput.
+            </p>
+            <div class="tags">
+              <span>Python</span><span>Sockets</span><span>OpenCV</span><span>Wireshark</span>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="networking">
+            <span class="pill">Networking</span>
+            <h3>GitHub Pages Deployment &amp; Protocol Diagnostics</h3>
+            <p>
+              End-to-end static web deployment paired with DNS resolution, ICMP RTT measurements,
+              hop-by-hop route tracing, and Wireshark TLS/HTTPS packet inspection.
+            </p>
+            <div class="tags">
+              <span>HTML5</span><span>CSS3</span><span>DNS/TCP/TLS</span><span>GitHub Pages</span>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="distributed">
+            <span class="pill">Distributed</span>
+            <h3>Pure-Python MapReduce Engine</h3>
+            <p>
+              Zero-dependency implementation of the Map, Shuffle/Group, and Reduce phases with
+              concurrent mapper workers and intermediate file persistence.
+            </p>
+            <div class="tags">
+              <span>Python</span><span>MapReduce</span><span>Concurrency</span>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="distributed">
+            <span class="pill">Distributed</span>
+            <h3>Hadoop MapReduce vs. Apache Spark Benchmark</h3>
+            <p>
+              Head-to-head WordCount benchmark on identical text corpora using Hadoop 3.5 Streaming
+              and Apache Spark 3.5 RDD/DataFrame APIs, analyzing DAG vs. disk-based execution.
+            </p>
+            <div class="tags">
+              <span>Hadoop</span><span>PySpark</span><span>HDFS</span><span>Benchmarking</span>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="ml">
+            <span class="pill">Machine Learning</span>
+            <h3>Distributed Classification Pipeline in Spark MLlib</h3>
+            <p>
+              Full Spark MLlib workflow covering EDA, missing-value handling, VectorAssembler
+              feature engineering, cross-validated ensemble training, and multi-metric evaluation.
+            </p>
+            <div class="tags">
+              <span>Spark MLlib</span><span>Random Forest</span><span>GBT</span><span>ROC-AUC</span>
+            </div>
+          </article>
+
+          <article class="card project-card" data-category="networking">
+            <span class="pill">Full-Stack</span>
+            <h3>Campus Helper Web Platform</h3>
+            <p>
+              Collaborative university web application supporting office-hour scheduling,
+              study-space discovery, class reminders, and campus lost-and-found workflows.
+            </p>
+            <div class="tags">
+              <span>TypeScript</span><span>Next.js</span><span>PostgreSQL</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">04 / Technical Stack</p>
+          <h2>Skills &amp; Tooling</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card">
+            <h3>Networking &amp; Systems</h3>
+            <p>TCP/IP, UDP, DNS, HTTP/HTTPS, TLS, Socket Programming, Wireshark, tcpdump, Linux / WSL2</p>
+          </div>
+          <div class="card">
+            <h3>Distributed Data Processing</h3>
+            <p>Apache Hadoop 3.5 (HDFS &amp; MapReduce), Apache Spark 3.5, PySpark SQL &amp; RDDs, Spark MLlib</p>
+          </div>
+          <div class="card">
+            <h3>Languages &amp; Web</h3>
+            <p>Python, TypeScript/JavaScript, SQL, Java, Bash, HTML5, CSS3, Git &amp; GitHub Actions/Pages</p>
+          </div>
+        </div>
+
+        <div class="card telemetry-card" aria-live="polite">
+          <div>
+            <h3>Client Connection Snapshot</h3>
+            <p class="muted">
+              Live browser-side protocol metadata captured from <code>window.location</code> and
+              the Navigation Timing API.
+            </p>
+          </div>
+          <dl class="telemetry-grid" id="telemetry-output">
+            <div><dt>Hostname</dt><dd id="meta-host">&mdash;</dd></div>
+            <div><dt>Protocol</dt><dd id="meta-proto">&mdash;</dd></div>
+            <div><dt>Path</dt><dd id="meta-path">&mdash;</dd></div>
+            <div><dt>Next-Hop Protocol</dt><dd id="meta-nexthop">&mdash;</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">05 / Connect</p>
+          <h2>Contact</h2>
+        </div>
+        <div class="contact-card card">
+          <p>
+            Open to academic collaboration, distributed systems experiments, and software
+            engineering discussions at XJTLU Taicang.
+          </p>
+          <div class="contact-links">
+            <a class="btn btn-primary" href="mailto:ran.an24@student.xjtlu.edu.cn">
+              ran.an24@student.xjtlu.edu.cn
+            </a>
+            <a
+              class="btn btn-outline"
+              href="https://github.com/AndsomeR1110"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub: @AndsomeR1110
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Ran An &middot; CSI205TC Networking and Distributed Computing</p>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
