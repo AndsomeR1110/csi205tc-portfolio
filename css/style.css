@@ -47,7 +47,10 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.65;
-  transition: background 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, h4, .brand {
+  color: var(--text);
 }
 
 code {
