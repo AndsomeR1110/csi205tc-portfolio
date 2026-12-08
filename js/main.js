@@ -2,9 +2,11 @@
    CSI205TC CW1 Question 2 — Interactive Bilingual Sub-Branch Engine
    Zero-dependency vanilla JS · Sakura & Wisteria Mist UI v2
    Features: EN/中文 i18n · 3-State Circular View-Transition Theme ·
-             Hero Inertia Physics Desk · WAAPI MaskedWordFlip ·
-             Animated SVG BGP Route Visualizer · Live 5x HTTPS Probe ·
-             Navigation Timing Snapshot · Scroll ReadingHighlight · Lightbox
+             Full-Stage Hero Inertia Physics Desk + Elastic Collisions ·
+             Dual-Face Rolling Clock · WAAPI MaskedWordFlip ·
+             Scroll Reading Progress & Reveal Choreography ·
+             Cursor Radial Spotlight · Animated SVG BGP Route Visualizer ·
+             Live 5x HTTPS Probe · Navigation Timing Snapshot · Lightbox
    ========================================================================== */
 (function () {
   "use strict";
@@ -23,7 +25,8 @@
     modalId: null,
     modalImgIdx: 0,
     routeRaf: null,
-    probing: false
+    probing: false,
+    kpiAnimated: false
   };
 
   var EVIDENCE_ITEMS = [
@@ -53,6 +56,13 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function replaySwapAnim(el) {
+    if (!el || reducedMotion()) return;
+    el.classList.remove("img-swap-in");
+    void el.offsetWidth;
+    el.classList.add("img-swap-in");
   }
 
   /* ------------------------------------------------------------------------
@@ -135,7 +145,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Bilingual (EN / 中文) Renderer
+     2. Bilingual (EN / 中文) Renderer + Animated KPI Count-Up
      ------------------------------------------------------------------------ */
   function applyLanguage(newLang) {
     state.lang = newLang === "zh" ? "zh" : "en";
@@ -172,10 +182,11 @@
     renderHeroStats();
     renderFlipText();
     renderProjects();
-    renderCw2Spotlight();
+    renderCw2Spotlight(false);
     renderVantage();
     renderEvidenceStrip();
     renderVpsNotes();
+    observeReveals();
     if (state.modalId) openModal(state.modalId, true);
   }
 
@@ -185,9 +196,30 @@
     var stats = DATA.ui[state.lang].stats;
     var html = "";
     for (var i = 0; i < stats.length; i++) {
-      html += '<div class="hero-stat"><b>' + escapeHtml(stats[i].val) + "</b><span>" + escapeHtml(stats[i].lbl) + "</span></div>";
+      html += '<div class="hero-stat"><b data-stat-idx="' + i + '">' + escapeHtml(stats[i].val) + "</b><span>" + escapeHtml(stats[i].lbl) + "</span></div>";
     }
     box.innerHTML = html;
+
+    if (!state.kpiAnimated && !reducedMotion()) {
+      state.kpiAnimated = true;
+      var nums = box.querySelectorAll("b[data-stat-idx]");
+      var start = performance.now();
+      var dur = 820;
+      var step = function (now) {
+        var t = Math.min(1, (now - start) / dur);
+        var ease = 1 - Math.pow(1 - t, 3);
+        for (var k = 0; k < nums.length; k++) {
+          var s = stats[k];
+          if (t >= 1) {
+            nums[k].textContent = s.val;
+          } else {
+            nums[k].textContent = (s.num * ease).toFixed(s.dec) + s.suffix;
+          }
+        }
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -244,8 +276,8 @@
       var proto = window.location.protocol === "https:" ? "HTTPS" : "Local";
       valEl.textContent = r.ms + " ms · " + proto;
       subEl.textContent = r.ok
-        ? (state.lang === "zh" ? "HTTP " + r.status + " · 点我再测一次" : "HTTP " + r.status + " · Click to re-measure")
-        : (state.lang === "zh" ? "本地文件模式（部署 HTTPS 后实测）" : "Local file mode (live on HTTPS)");
+        ? (state.lang === "zh" ? "HTTP " + r.status + " · 点我再测一次" : "HTTP " + r.status + " · Click to re-run")
+        : (state.lang === "zh" ? "本地预览（HTTPS 实测）" : "Local preview (live on HTTPS)");
     });
   }
 
@@ -325,9 +357,10 @@
       }
       var mediaCls = p.fitContain ? "card-media fit-contain" : "card-media";
       var searchable = [p.title.en, p.title.zh, p.desc.en, p.desc.zh, p.pill, p.tags.join(" "), p.category].join(" ").toLowerCase();
+      var delay = (i % 3) * 65;
 
       html +=
-        '<article class="sw-card-list project-card" data-category="' + escapeHtml(p.category) + '" data-search="' + escapeHtml(searchable) + '" data-id="' + escapeHtml(p.id) + '">' +
+        '<article class="sw-card-list spotlight-hover reveal-item project-card" style="--reveal-delay:' + delay + 'ms;" data-category="' + escapeHtml(p.category) + '" data-search="' + escapeHtml(searchable) + '" data-id="' + escapeHtml(p.id) + '">' +
           '<button type="button" class="' + mediaCls + '" data-open-modal="' + escapeHtml(p.id) + '" aria-label="Inspect ' + escapeHtml(p.title[lang]) + '">' +
             '<img src="' + escapeHtml(p.cover) + '" alt="' + escapeHtml(p.title[lang]) + '" loading="lazy" />' +
             '<span class="media-pill glass-strong">' + escapeHtml(p.pill) + "</span>" +
@@ -342,7 +375,7 @@
             '<p class="card-p clamp-2">' + escapeHtml(p.desc[lang]) + "</p>" +
             '<div class="tag-row">' + tagsHtml + "</div>" +
             '<div class="card-foot">' +
-              '<span class="sw-mono" style="font-size:12px;font-weight:600;color:var(--color-primary);">' + escapeHtml(p.metricFoot) + "</span>" +
+              '<span class="sw-mono" style="font-size:12px;font-weight:700;color:var(--color-primary);">' + escapeHtml(p.metricFoot) + "</span>" +
               '<button type="button" class="sw-btn sw-btn-chip" data-open-modal="' + escapeHtml(p.id) + '">' + escapeHtml(dict.detailsBtn) + "</button>" +
             "</div>" +
           "</div>" +
@@ -365,7 +398,10 @@
       var qOk = !q || hay.indexOf(q) !== -1;
       var show = catOk && qOk;
       cards[i].classList.toggle("is-hidden", !show);
-      if (show) visible++;
+      if (show) {
+        cards[i].classList.add("is-revealed");
+        visible++;
+      }
     }
 
     var emptyEl = document.getElementById("empty-state");
@@ -378,7 +414,7 @@
   /* ------------------------------------------------------------------------
      5. CW2 4-Node Physical Cluster Spotlight
      ------------------------------------------------------------------------ */
-  function renderCw2Spotlight() {
+  function renderCw2Spotlight(animateImg) {
     var lang = state.lang;
     var items = DATA.cw2Gallery;
     var active = items[state.cw2Idx] || items[0];
@@ -391,6 +427,7 @@
     if (mainImg) {
       mainImg.src = active.src;
       mainImg.alt = active.cap[lang];
+      if (animateImg) replaySwapAnim(mainImg);
     }
     if (capEl) capEl.textContent = active.cap[lang];
 
@@ -526,9 +563,9 @@
     }
 
     var packets = [
-      svgEl("circle", { r: "5.2", fill: cCoral, opacity: "0.95" }),
-      svgEl("circle", { r: "4.4", fill: cPrimary, opacity: "0.82" }),
-      svgEl("circle", { r: "3.8", fill: cCoral, opacity: "0.68" })
+      svgEl("circle", { r: "5.4", fill: cCoral, opacity: "0.95" }),
+      svgEl("circle", { r: "4.5", fill: cPrimary, opacity: "0.85" }),
+      svgEl("circle", { r: "3.9", fill: cCoral, opacity: "0.70" })
     ];
     for (var k = 0; k < packets.length; k++) svg.appendChild(packets[k]);
 
@@ -566,7 +603,7 @@
       var item = EVIDENCE_ITEMS[i];
       var cap = item[state.lang];
       html +=
-        '<button type="button" class="ev-card" data-lightbox-src="' + escapeHtml(item.src) + '" data-lightbox-cap="' + escapeHtml(cap) + '">' +
+        '<button type="button" class="ev-card spotlight-hover reveal-item" style="--reveal-delay:' + (i * 55) + 'ms;" data-lightbox-src="' + escapeHtml(item.src) + '" data-lightbox-cap="' + escapeHtml(cap) + '">' +
           '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(cap) + '" loading="lazy" />' +
           '<div class="ev-cap">' + escapeHtml(cap) + "</div>" +
         "</button>";
@@ -575,7 +612,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. VPS Field Notes & Scroll-Driven ReadingHighlight
+     7. VPS Field Notes, Reading Progress, Reveals & Pointer Spotlight
      ------------------------------------------------------------------------ */
   function renderVpsNotes() {
     var grid = document.getElementById("vps-grid");
@@ -585,7 +622,7 @@
     for (var i = 0; i < DATA.vpsNotes.length; i++) {
       var n = DATA.vpsNotes[i];
       html +=
-        '<article class="sw-card-list note-card">' +
+        '<article class="sw-card-list note-card spotlight-hover reveal-item" style="--reveal-delay:' + ((i % 2) * 70) + 'ms;">' +
           '<div class="note-kicker">' + escapeHtml(n.kicker[lang]) + "</div>" +
           '<h3 class="card-h3">' + escapeHtml(n.title[lang]) + "</h3>" +
           '<p class="card-p">' + escapeHtml(n.body[lang]) + "</p>" +
@@ -594,22 +631,31 @@
     grid.innerHTML = html;
   }
 
-  function initScrollHighlight() {
+  function initScrollEffects() {
     var mark = document.getElementById("scroll-mark");
-    if (!mark) return;
+    var bar = document.getElementById("scroll-progress");
+
     if (reducedMotion()) {
-      mark.style.setProperty("--mark-pct", "100%");
-      return;
+      if (mark) mark.style.setProperty("--mark-pct", "100%");
     }
+
     var ticking = false;
     function update() {
       ticking = false;
-      var rect = mark.getBoundingClientRect();
-      var vh = window.innerHeight || 800;
-      var raw = (vh * 0.88 - rect.top) / (vh * 0.45);
-      var pct = Math.max(0, Math.min(1, raw)) * 100;
-      mark.style.setProperty("--mark-pct", pct.toFixed(1) + "%");
+      if (bar) {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = docH > 0 ? Math.max(0, Math.min(1, (window.scrollY || 0) / docH)) : 0;
+        bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      }
+      if (mark && !reducedMotion()) {
+        var rect = mark.getBoundingClientRect();
+        var vh = window.innerHeight || 800;
+        var raw = (vh * 0.88 - rect.top) / (vh * 0.45);
+        var pct = Math.max(0, Math.min(1, raw)) * 100;
+        mark.style.setProperty("--mark-pct", pct.toFixed(1) + "%");
+      }
     }
+
     window.addEventListener("scroll", function () {
       if (!ticking) {
         ticking = true;
@@ -619,17 +665,65 @@
     update();
   }
 
+  var revealObserver = null;
+  function observeReveals() {
+    var items = document.querySelectorAll(".reveal-item:not(.is-revealed)");
+    if (!items.length) return;
+
+    if (reducedMotion() || !window.IntersectionObserver) {
+      for (var i = 0; i < items.length; i++) items[i].classList.add("is-revealed");
+      return;
+    }
+
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(function (entries) {
+        for (var j = 0; j < entries.length; j++) {
+          if (entries[j].isIntersecting) {
+            entries[j].target.classList.add("is-revealed");
+            revealObserver.unobserve(entries[j].target);
+          }
+        }
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.04 });
+    }
+
+    for (var k = 0; k < items.length; k++) {
+      var rect = items[k].getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96) {
+        items[k].classList.add("is-revealed");
+      } else {
+        revealObserver.observe(items[k]);
+      }
+    }
+  }
+
+  function initCursorSpotlight() {
+    if (reducedMotion()) return;
+    document.addEventListener("pointermove", function (ev) {
+      var target = ev.target && ev.target.closest ? ev.target.closest(".spotlight-hover") : null;
+      if (!target) return;
+      var rect = target.getBoundingClientRect();
+      target.style.setProperty("--mx", (ev.clientX - rect.left).toFixed(1) + "px");
+      target.style.setProperty("--my", (ev.clientY - rect.top).toFixed(1) + "px");
+    }, { passive: true });
+  }
+
   /* ------------------------------------------------------------------------
-     8. Hero Physics Desk (Inertia Drag + Wall Bounce) & MaskedWordFlip
+     8. Full-Stage Hero Inertia Physics Desk + Elastic Collisions & Flip
      ------------------------------------------------------------------------ */
+  function paintFlipDots() {
+    var dots = document.querySelectorAll("#flip-dots .flip-dot");
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle("is-active", i === state.flipIdx);
+    }
+  }
+
   function renderFlipText() {
     var pair = DATA.flipPairs[state.flipIdx][state.lang];
     var l1 = document.getElementById("flip-line-1");
     var l2 = document.getElementById("flip-line-2");
-    var idxEl = document.getElementById("flip-index");
     if (l1) l1.textContent = pair[0];
     if (l2) l2.textContent = pair[1];
-    if (idxEl) idxEl.textContent = (state.flipIdx + 1) + "/" + DATA.flipPairs.length;
+    paintFlipDots();
   }
 
   function triggerWordFlip() {
@@ -637,9 +731,8 @@
     var pair = DATA.flipPairs[state.flipIdx][state.lang];
     var l1 = document.getElementById("flip-line-1");
     var l2 = document.getElementById("flip-line-2");
-    var idxEl = document.getElementById("flip-index");
+    paintFlipDots();
     if (!l1 || !l2) return;
-    if (idxEl) idxEl.textContent = (state.flipIdx + 1) + "/" + DATA.flipPairs.length;
 
     if (reducedMotion() || !l1.animate) {
       l1.textContent = pair[0];
@@ -648,8 +741,7 @@
     }
 
     var ease = "cubic-bezier(0.22, 1, 0.36, 1)";
-    var lines = [l1, l2];
-    lines.forEach(function (el, i) {
+    [l1, l2].forEach(function (el, i) {
       var outAnim = el.animate(
         [{ transform: "translateY(0%)", opacity: 1 }, { transform: "translateY(-115%)", opacity: 0 }],
         { duration: 200, delay: i * 65, easing: ease, fill: "forwards" }
@@ -678,16 +770,36 @@
   }
 
   function initPhysicsDesk() {
+    var heroStage = document.getElementById("hero-stage");
     var tray = document.getElementById("desk-tray");
-    if (!tray) return;
+    var resetBtn = document.getElementById("desk-reset");
+    if (!tray || !heroStage) return;
+
     var tileEls = Array.prototype.slice.call(tray.querySelectorAll(".phys-tile"));
     var bodies = [];
-    var topZ = 5;
+    var topZ = 12;
     var rafId = null;
     var lastTs = 0;
 
     function isDesktop() {
       return window.innerWidth >= 640;
+    }
+
+    /* Compute drag & wall-bounce bounds covering the ENTIRE #hero-stage! */
+    function getStageBounds(tileW, tileH) {
+      var sRect = heroStage.getBoundingClientRect();
+      var tRect = tray.getBoundingClientRect();
+      var pad = 12;
+      return {
+        minX: (sRect.left - tRect.left) + pad,
+        maxX: (sRect.right - tRect.left) - tileW - pad,
+        minY: (sRect.top - tRect.top) + pad,
+        maxY: (sRect.bottom - tRect.top) - tileH - pad
+      };
+    }
+
+    function markMoved(isMoved) {
+      if (resetBtn) resetBtn.classList.toggle("is-moved", isMoved);
     }
 
     function computeLayout(resetPos) {
@@ -702,12 +814,12 @@
       }
 
       var tw = tray.clientWidth;
-      var th = tray.clientHeight || 312;
+      var th = tray.clientHeight || 318;
       var pad = 12;
       var gap = 12;
       var w = Math.floor((tw - pad * 2 - gap) / 2);
       var h = Math.floor((th - pad * 2 - gap) / 2);
-      var rots = [-1.1, 1.2, 1.0, -1.1];
+      var rots = [-1.0, 1.1, 0.9, -1.0];
 
       tileEls.forEach(function (el, idx) {
         var col = idx % 2;
@@ -718,8 +830,10 @@
         el.style.height = h + "px";
 
         if (!bodies[idx]) {
-          bodies[idx] = { el: el, x: hx, y: hy, vx: 0, vy: 0, rot: rots[idx], homeX: hx, homeY: hy, homeRot: rots[idx], dragging: false, resetting: false };
+          bodies[idx] = { el: el, w: w, h: h, x: hx, y: hy, vx: 0, vy: 0, rot: rots[idx], homeX: hx, homeY: hy, homeRot: rots[idx], dragging: false, resetting: false };
         } else {
+          bodies[idx].w = w;
+          bodies[idx].h = h;
           bodies[idx].homeX = hx;
           bodies[idx].homeY = hy;
           bodies[idx].homeRot = rots[idx];
@@ -730,8 +844,9 @@
             bodies[idx].vy = 0;
             bodies[idx].rot = rots[idx];
           } else {
-            bodies[idx].x = Math.min(Math.max(4, bodies[idx].x), Math.max(4, tw - w - 4));
-            bodies[idx].y = Math.min(Math.max(4, bodies[idx].y), Math.max(4, th - h - 4));
+            var bnd = getStageBounds(w, h);
+            bodies[idx].x = Math.min(Math.max(bnd.minX, bodies[idx].x), bnd.maxX);
+            bodies[idx].y = Math.min(Math.max(bnd.minY, bodies[idx].y), bnd.maxY);
           }
         }
         paintBody(bodies[idx]);
@@ -739,16 +854,14 @@
     }
 
     function paintBody(b) {
-      b.el.style.transform = "translate3d(" + b.x.toFixed(1) + "px," + b.y.toFixed(1) + "px,0) rotate(" + b.rot.toFixed(2) + "deg)";
+      var scale = b.dragging ? 1.038 : 1;
+      b.el.style.transform = "translate3d(" + b.x.toFixed(1) + "px," + b.y.toFixed(1) + "px,0) rotate(" + b.rot.toFixed(2) + "deg) scale(" + scale + ")";
     }
 
     function stepPhysics(ts) {
       if (!lastTs) lastTs = ts;
-      var dt = Math.min(0.05, (ts - lastTs) / 1000);
+      var dt = Math.min(0.045, (ts - lastTs) / 1000);
       lastTs = ts;
-
-      var tw = tray.clientWidth;
-      var th = tray.clientHeight || 312;
       var active = false;
 
       for (var i = 0; i < bodies.length; i++) {
@@ -756,10 +869,10 @@
         if (!b || b.dragging) continue;
 
         if (b.resetting) {
-          b.x += (b.homeX - b.x) * 0.22;
-          b.y += (b.homeY - b.y) * 0.22;
-          b.rot += (b.homeRot - b.rot) * 0.22;
-          if (Math.hypot(b.homeX - b.x, b.homeY - b.y) < 0.6) {
+          b.x += (b.homeX - b.x) * 0.2;
+          b.y += (b.homeY - b.y) * 0.2;
+          b.rot += (b.homeRot - b.rot) * 0.2;
+          if (Math.hypot(b.homeX - b.x, b.homeY - b.y) < 0.7) {
             b.x = b.homeX; b.y = b.homeY; b.rot = b.homeRot; b.resetting = false;
           } else {
             active = true;
@@ -769,20 +882,19 @@
         }
 
         if (Math.abs(b.vx) > 4 || Math.abs(b.vy) > 4) {
-          var decay = Math.exp(-7 * dt);
+          var decay = Math.exp(-5.4 * dt);
           b.vx *= decay;
           b.vy *= decay;
           b.x += b.vx * dt;
           b.y += b.vy * dt;
 
-          var maxX = Math.max(4, tw - b.el.offsetWidth - 4);
-          var maxY = Math.max(4, th - b.el.offsetHeight - 4);
-          if (b.x < 4) { b.x = 4; b.vx = Math.abs(b.vx) * 0.52; }
-          if (b.x > maxX) { b.x = maxX; b.vx = -Math.abs(b.vx) * 0.52; }
-          if (b.y < 4) { b.y = 4; b.vy = Math.abs(b.vy) * 0.52; }
-          if (b.y > maxY) { b.y = maxY; b.vy = -Math.abs(b.vy) * 0.52; }
+          var bnd = getStageBounds(b.w, b.h);
+          if (b.x < bnd.minX) { b.x = bnd.minX; b.vx = Math.abs(b.vx) * 0.58; }
+          if (b.x > bnd.maxX) { b.x = bnd.maxX; b.vx = -Math.abs(b.vx) * 0.58; }
+          if (b.y < bnd.minY) { b.y = bnd.minY; b.vy = Math.abs(b.vy) * 0.58; }
+          if (b.y > bnd.maxY) { b.y = bnd.maxY; b.vy = -Math.abs(b.vy) * 0.58; }
 
-          b.rot = b.homeRot + Math.max(-9, Math.min(9, b.vx * 0.01));
+          b.rot = b.homeRot + Math.max(-11, Math.min(11, b.vx * 0.011));
           paintBody(b);
           active = true;
         } else if (Math.abs(b.rot - b.homeRot) > 0.15) {
@@ -790,6 +902,30 @@
           b.rot += (b.homeRot - b.rot) * 0.18;
           paintBody(b);
           active = true;
+        }
+      }
+
+      /* Gentle elastic bump when a flying tile hits another free tile */
+      for (var a = 0; a < bodies.length; a++) {
+        for (var c = a + 1; c < bodies.length; c++) {
+          var b1 = bodies[a], b2 = bodies[c];
+          if (!b1 || !b2 || b1.resetting || b2.resetting || b1.dragging || b2.dragging) continue;
+          var moving = Math.hypot(b1.vx, b1.vy) + Math.hypot(b2.vx, b2.vy);
+          if (moving < 30) continue;
+          var dx = (b2.x + b2.w / 2) - (b1.x + b1.w / 2);
+          var dy = (b2.y + b2.h / 2) - (b1.y + b1.h / 2);
+          var ox = (b1.w + b2.w) / 2 - Math.abs(dx);
+          var oy = (b1.h + b2.h) / 2 - Math.abs(dy);
+          if (ox > 8 && oy > 8) {
+            if (ox < oy) {
+              var sx = dx >= 0 ? 1 : -1;
+              b1.vx -= sx * 90; b2.vx += sx * 90;
+            } else {
+              var sy = dy >= 0 ? 1 : -1;
+              b1.vy -= sy * 90; b2.vy += sy * 90;
+            }
+            active = true;
+          }
         }
       }
 
@@ -812,7 +948,7 @@
       var startX = 0, startY = 0, origX = 0, origY = 0, moved = 0, prevX = 0, prevY = 0, prevT = 0;
 
       el.addEventListener("pointerdown", function (ev) {
-        if (!isDesktop() || reducedMotion()) return;
+        if (!isDesktop() || reducedMotion() || ev.button !== 0) return;
         var b = bodies[idx];
         if (!b) return;
         ev.preventDefault();
@@ -821,6 +957,7 @@
         b.resetting = false;
         b.vx = 0; b.vy = 0;
         el.classList.add("is-dragging");
+        heroStage.classList.add("is-stage-dragging");
         el.style.zIndex = String(++topZ);
         startX = prevX = ev.clientX;
         startY = prevY = ev.clientY;
@@ -828,28 +965,29 @@
         origX = b.x;
         origY = b.y;
         moved = 0;
+        paintBody(b);
       });
 
       el.addEventListener("pointermove", function (ev) {
         var b = bodies[idx];
         if (!b || !b.dragging) return;
         var now = performance.now();
-        var dt = Math.max(0.008, (now - prevT) / 1000);
+        var dt = Math.max(0.01, (now - prevT) / 1000);
         var dx = ev.clientX - startX;
         var dy = ev.clientY - startY;
         moved = Math.hypot(dx, dy);
 
-        b.vx = (ev.clientX - prevX) / dt;
-        b.vy = (ev.clientY - prevY) / dt;
+        b.vx = Math.max(-1800, Math.min(1800, (ev.clientX - prevX) / dt));
+        b.vy = Math.max(-1800, Math.min(1800, (ev.clientY - prevY) / dt));
         prevX = ev.clientX;
         prevY = ev.clientY;
         prevT = now;
 
-        var maxX = Math.max(4, tray.clientWidth - el.offsetWidth - 4);
-        var maxY = Math.max(4, (tray.clientHeight || 312) - el.offsetHeight - 4);
-        b.x = Math.max(4, Math.min(maxX, origX + dx));
-        b.y = Math.max(4, Math.min(maxY, origY + dy));
-        b.rot = b.homeRot + Math.max(-10, Math.min(10, b.vx * 0.01));
+        var bnd = getStageBounds(b.w, b.h);
+        b.x = Math.max(bnd.minX, Math.min(bnd.maxX, origX + dx));
+        b.y = Math.max(bnd.minY, Math.min(bnd.maxY, origY + dy));
+        b.rot = b.homeRot + Math.max(-12, Math.min(12, b.vx * 0.01));
+        if (moved > 6) markMoved(true);
         paintBody(b);
       });
 
@@ -858,11 +996,14 @@
         if (!b || !b.dragging) return;
         b.dragging = false;
         el.classList.remove("is-dragging");
+        heroStage.classList.remove("is-stage-dragging");
         try { el.releasePointerCapture(ev.pointerId); } catch (e) {}
         if (moved < 6) {
           b.vx = 0; b.vy = 0;
+          paintBody(b);
           triggerTileAction(el.getAttribute("data-tile"));
         } else {
+          paintBody(b);
           wakePhysics();
         }
       };
@@ -884,10 +1025,10 @@
       });
     });
 
-    var resetBtn = document.getElementById("desk-reset");
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
         if (!isDesktop()) return;
+        markMoved(false);
         bodies.forEach(function (b) { b.vx = 0; b.vy = 0; b.resetting = true; });
         wakePhysics();
       });
@@ -907,7 +1048,7 @@
     return null;
   }
 
-  function paintModalImage(project, idx) {
+  function paintModalImage(project, idx, animate) {
     var imgs = project.images;
     state.modalImgIdx = Math.max(0, Math.min(imgs.length - 1, idx));
     var cur = imgs[state.modalImgIdx];
@@ -916,6 +1057,7 @@
     if (mainImg) {
       mainImg.src = cur.src;
       mainImg.alt = cur.cap[state.lang];
+      if (animate) replaySwapAnim(mainImg);
     }
     if (capEl) capEl.textContent = cur.cap[state.lang];
 
@@ -959,7 +1101,7 @@
       thumbs.hidden = true;
     }
 
-    paintModalImage(p, keepIdx ? state.modalImgIdx : 0);
+    paintModalImage(p, keepIdx ? state.modalImgIdx : 0, false);
 
     if (!keepIdx) {
       var fold = document.getElementById("modal-tech-fold");
@@ -1116,7 +1258,7 @@
         var btn = ev.target.closest("[data-cw2-idx]");
         if (!btn) return;
         state.cw2Idx = parseInt(btn.getAttribute("data-cw2-idx"), 10) || 0;
-        renderCw2Spotlight();
+        renderCw2Spotlight(true);
       });
     }
 
@@ -1160,7 +1302,7 @@
         var btn = ev.target.closest("[data-modal-img]");
         if (!btn || !state.modalId) return;
         var p = findProject(state.modalId);
-        if (p) paintModalImage(p, parseInt(btn.getAttribute("data-modal-img"), 10) || 0);
+        if (p) paintModalImage(p, parseInt(btn.getAttribute("data-modal-img"), 10) || 0, true);
       });
     }
 
@@ -1213,7 +1355,8 @@
     startClock();
     initScribbleRedraw();
     initPhysicsDesk();
-    initScrollHighlight();
+    initScrollEffects();
+    initCursorSpotlight();
     initScrollSpy();
     bindEvents();
   });

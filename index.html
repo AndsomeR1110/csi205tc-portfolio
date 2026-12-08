@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Ran An (AndsomeR) — Networks, Distributed Systems & VPS Sub-Branch for CSI205TC (XJTLU Taicang AIAT). Real Wireshark captures, BGP Anycast speedtests, 4-node physical Spark cluster, and VPS field notes." />
   <meta name="author" content="Ran An (2469866)" />
+  <link rel="icon" type="image/webp" href="assets/andsomer-logo.webp" />
   <title>Ran An · AndsomeR Networks, Clusters &amp; VPS Sub-Branch (CSI205TC)</title>
   <script>
     (function () {
@@ -22,11 +23,13 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Sticky Top Header (.glass — Level 1 frosted mist) -->
+  <!-- Sticky Top Header (.glass — Level 1 frosted mist) + Reading Progress Hairline -->
   <header class="site-header glass">
     <div class="sw-wrap header-inner">
       <a class="brand" href="#top" aria-label="Ran An home">
-        <span class="brand-mark" aria-hidden="true">R</span>
+        <span class="brand-logo-wrap">
+          <img class="brand-logo" src="assets/andsomer-logo.webp" alt="AndsomeR Sakura Logo" width="38" height="38" />
+        </span>
         <span class="brand-text">
           <span class="brand-name">Ran An</span>
           <span class="brand-sub" data-i18n="brandSub">AndsomeR · Net &amp; VPS Branch</span>
@@ -65,20 +68,24 @@
         </div>
       </div>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="top" class="sw-page">
-    <!-- Hero Liquid-Glass Stage + Interactive Inertia Physics Desk -->
+    <!-- Hero Liquid-Glass Stage + Full-Stage Inertia Physics Desk -->
     <section class="hero-sec">
       <div class="sw-wrap" style="position:relative;">
-        <div class="ambient-orb" style="width:280px;height:280px;top:-40px;right:8%;background:var(--color-orb-1);" aria-hidden="true"></div>
-        <div class="ambient-orb" style="width:240px;height:240px;bottom:-30px;left:4%;background:var(--color-orb-2);" aria-hidden="true"></div>
-        <div class="ambient-orb" style="width:200px;height:200px;top:35%;left:45%;background:var(--color-orb-4);" aria-hidden="true"></div>
+        <div class="ambient-orb orb-a" style="width:290px;height:290px;top:-40px;right:8%;background:var(--color-orb-1);" aria-hidden="true"></div>
+        <div class="ambient-orb orb-b" style="width:250px;height:250px;bottom:-30px;left:4%;background:var(--color-orb-2);" aria-hidden="true"></div>
+        <div class="ambient-orb orb-c" style="width:210px;height:210px;top:35%;left:44%;background:var(--color-orb-4);" aria-hidden="true"></div>
 
-        <div class="hero-stage liquid-glass animate-soft-enter">
+        <div class="hero-stage liquid-glass animate-soft-enter" id="hero-stage">
           <div class="hero-main">
             <div class="hero-eyebrows">
-              <span class="sw-eyebrow" data-i18n="heroEyebrow1">AndsomeR · Network &amp; Systems Sub-Branch</span>
+              <span class="sw-eyebrow">
+                <img class="eyebrow-logo" src="assets/andsomer-logo.webp" alt="" aria-hidden="true" />
+                <span data-i18n="heroEyebrow1">AndsomeR · Network &amp; Systems Sub-Branch</span>
+              </span>
               <span class="sw-eyebrow sw-eyebrow-coral" data-i18n="heroEyebrow2">XJTLU Taicang · AIAT</span>
             </div>
 
@@ -111,58 +118,89 @@
             <div class="hero-stats" id="hero-stats"></div>
           </div>
 
-          <!-- Right Column: Inertia-Draggable 4-Tile Physics Desk -->
+          <!-- Right Column: Full-Stage Free-Roam Inertia Physics Desk -->
           <div class="desk-wrap">
             <div class="desk-bar">
               <span class="desk-hint">
-                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
-                <span data-i18n="deskHint">Interactive Desk · Drag or toss tiles</span>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.7L19 9.5l-4.1 3.1 1.3 5-4.2-2.7-4.2 2.7 1.3-5L5 9.5l5.1-1.8L12 3z"/></svg>
+                <span data-i18n="deskHint">Interactive Desk · Toss tiles anywhere on this stage</span>
               </span>
-              <button type="button" class="sw-btn sw-btn-chip" id="desk-reset" data-i18n="deskReset">Reset</button>
+              <button type="button" class="sw-btn sw-btn-chip desk-reset-btn" id="desk-reset" data-i18n="deskReset">Reset</button>
             </div>
 
             <div class="desk-tray dotted-tray" id="desk-tray">
-              <!-- Tile 1: Taicang Live Clock -> GitHub -->
-              <article class="phys-tile" data-tile="clock" tabindex="0" role="button" aria-label="Taicang live clock and GitHub repository">
-                <div class="tile-kicker is-plum">
-                  <span data-i18n="tileClockKicker">Taicang · Local Node</span>
-                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <!-- Tile 1: Random Experiment Blind-Box -->
+              <article class="phys-tile spotlight-hover" data-tile="box" tabindex="0" role="button" aria-label="Open a random experiment detail modal">
+                <div class="tile-top">
+                  <span class="tile-icon tile-icon-coral" aria-hidden="true">
+                    <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg>
+                  </span>
+                  <span class="tile-pill tile-pill-coral" data-i18n="tileBoxPill">Pull Box</span>
                 </div>
-                <div class="tile-main sw-mono" id="clock-readout">12<span class="blink-colon">:</span>00<span class="blink-colon">:</span>00</div>
-                <div class="tile-sub" data-i18n="tileClockSub">Hover for GitHub · UTC+8</div>
+                <div class="tile-body">
+                  <div class="tile-num">8<span class="tile-num-unit" data-i18n="tileBoxUnit">labs</span></div>
+                  <div class="tile-sub" data-i18n="tileBoxSub">Open a random chart card →</div>
+                </div>
               </article>
 
               <!-- Tile 2: MaskedWordFlip Growth Card -->
-              <article class="phys-tile" data-tile="flip" tabindex="0" role="button" aria-label="Click to flip growth milestone">
-                <div class="tile-kicker">
-                  <span data-i18n="tileFlipKicker">Growth Flip · Click</span>
-                  <span class="sw-mono" id="flip-index">1/3</span>
+              <article class="phys-tile spotlight-hover" data-tile="flip" tabindex="0" role="button" aria-label="Click to flip growth milestone">
+                <div class="tile-top">
+                  <span class="tile-icon tile-icon-plum" aria-hidden="true">
+                    <svg class="ico" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                  </span>
+                  <span class="flip-dots" id="flip-dots" aria-hidden="true">
+                    <span class="flip-dot is-active"></span>
+                    <span class="flip-dot"></span>
+                    <span class="flip-dot"></span>
+                  </span>
                 </div>
-                <div class="tile-main">
-                  <div class="flip-window"><span class="flip-line" id="flip-line-1"></span></div>
-                  <div class="flip-window"><span class="flip-line" id="flip-line-2" style="color:var(--color-primary);"></span></div>
+                <div class="tile-body">
+                  <div class="flip-window"><span class="flip-line flip-old" id="flip-line-1"></span></div>
+                  <div class="flip-window"><span class="flip-line flip-now" id="flip-line-2"></span></div>
                 </div>
-                <div class="tile-sub sw-mono">WAAPI Two-Beat Flip</div>
               </article>
 
-              <!-- Tile 3: Quick Live Edge Ping -->
-              <article class="phys-tile" data-tile="ping" tabindex="0" role="button" aria-label="Measure live HTTPS round-trip latency">
-                <div class="tile-kicker is-amber">
-                  <span data-i18n="tilePingKicker">Live Browser Ping</span>
-                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <!-- Tile 3: Quick Live Edge Ping (Sage-tinted card + plum ink, zero green text) -->
+              <article class="phys-tile tile-sage spotlight-hover" data-tile="ping" tabindex="0" role="button" aria-label="Measure live HTTPS round-trip latency">
+                <div class="tile-top">
+                  <span class="tile-icon tile-icon-surface" aria-hidden="true">
+                    <svg class="ico" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                  </span>
+                  <span class="tile-pill tile-pill-plum" data-i18n="tilePingPill">Live RTT</span>
                 </div>
-                <div class="tile-main sw-mono" id="tile-ping-val" data-i18n="tilePingBtn">Ping This Edge →</div>
-                <div class="tile-sub" id="tile-ping-sub" data-i18n="tilePingIdle">Click to measure real HTTPS RTT from your browser</div>
+                <div class="tile-body">
+                  <div class="tile-main sw-mono" id="tile-ping-val" data-i18n="tilePingBtn">Ping Edge →</div>
+                  <div class="tile-sub tile-sub-plum" id="tile-ping-sub" data-i18n="tilePingIdle">Real browser HTTPS probe</div>
+                </div>
               </article>
 
-              <!-- Tile 4: Random Lab Blind Box -->
-              <article class="phys-tile" data-tile="box" tabindex="0" role="button" aria-label="Open a random experiment detail modal">
-                <div class="tile-kicker is-plum">
-                  <span data-i18n="tileBoxKicker">Random Experiment</span>
-                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+              <!-- Tile 4: Dual-Face Vertical Rolling Taicang Clock <-> GitHub Repo Card -->
+              <article class="phys-tile clock-tile" data-tile="clock" tabindex="0" role="link" aria-label="Taicang live clock and GitHub repository">
+                <div class="clock-track">
+                  <div class="clock-face">
+                    <div class="tile-top">
+                      <span class="tile-icon tile-icon-amber" aria-hidden="true">
+                        <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                      </span>
+                      <span class="sw-mono" style="font-size:11px;font-weight:700;color:var(--color-text-muted);">UTC+8</span>
+                    </div>
+                    <div class="tile-body">
+                      <div class="tile-num" id="clock-readout">12<span class="blink-colon">:</span>00<span class="blink-colon">:</span>00</div>
+                      <div class="tile-sub" data-i18n="tileClockSub">Taicang · XJTLU</div>
+                    </div>
+                  </div>
+                  <div class="clock-face clock-face-back">
+                    <div class="tile-top">
+                      <svg class="ico ico-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                    </div>
+                    <div class="tile-body">
+                      <div class="tile-main" data-i18n="tileClockBack">Open GitHub Repo</div>
+                      <div class="tile-sub">@AndsomeR1110</div>
+                    </div>
+                  </div>
                 </div>
-                <div class="tile-main" data-i18n="tileBoxTitle">Open a Random Lab</div>
-                <div class="tile-sub" data-i18n="tileBoxSub">Pull a chart-backed CW1/CW2/VPS card</div>
               </article>
             </div>
           </div>
@@ -173,7 +211,7 @@
     <!-- Section 01: Visual Experiment & Infra Gallery -->
     <section class="sec" id="projects">
       <div class="sw-wrap">
-        <div class="sec-head">
+        <div class="sec-head reveal-item">
           <div>
             <span class="sw-eyebrow" data-i18n="sec1Eyebrow">01 · Visual Experiment &amp; Infra Gallery</span>
             <h2 class="sec-title" data-i18n="sec1Title">Coursework Labs, Clusters &amp; VPS Deployments</h2>
@@ -183,7 +221,7 @@
           </div>
         </div>
 
-        <div class="controls-row">
+        <div class="controls-row reveal-item" style="--reveal-delay:60ms;">
           <div class="filter-bar" id="filter-bar" role="group" aria-label="Category filter">
             <button type="button" class="sw-fchip is-active" data-filter="all" aria-pressed="true" data-i18n="filters.all">All</button>
             <button type="button" class="sw-fchip" data-filter="networking" aria-pressed="false" data-i18n="filters.networking">Networking &amp; VPS</button>
@@ -207,13 +245,15 @@
     <!-- Section 02: CSI205TC Coursework 2 Physical Cluster Spotlight -->
     <section class="sec" id="cw2-lab">
       <div class="sw-wrap">
-        <span class="sw-eyebrow sw-eyebrow-coral" data-i18n="sec2Eyebrow">02 · CSI205TC Coursework 2 Spotlight</span>
-        <h2 class="sec-title" data-i18n="sec2Title">4-Node Physical Wi-Fi Cluster on 4.62 Million Reviews</h2>
-        <p class="sec-desc" data-i18n="sec2Desc">
-          Instead of stopping at single-machine Docker, our team wired four physical laptops over wireless LAN with HDFS 3.5.0 &amp; Apache Spark 3.5.9 to clean, join, and benchmark 4.62M Amazon Video_Games reviews.
-        </p>
+        <div class="reveal-item">
+          <span class="sw-eyebrow sw-eyebrow-coral" data-i18n="sec2Eyebrow">02 · CSI205TC Coursework 2 Spotlight</span>
+          <h2 class="sec-title" data-i18n="sec2Title">4-Node Physical Wi-Fi Cluster on 4.62 Million Reviews</h2>
+          <p class="sec-desc" data-i18n="sec2Desc">
+            Instead of stopping at single-machine Docker, our team wired four physical laptops over wireless LAN with HDFS 3.5.0 &amp; Apache Spark 3.5.9 to clean, join, and benchmark 4.62M Amazon Video_Games reviews.
+          </p>
+        </div>
 
-        <div class="spotlight-stage">
+        <div class="spotlight-stage spotlight-hover reveal-item" style="--reveal-delay:80ms;">
           <div class="cw2-viewer">
             <button type="button" class="cw2-main-img-btn" id="cw2-zoom-btn" aria-label="Zoom active CW2 chart">
               <img id="cw2-main-img" src="assets/cw2_bench.webp" alt="CW2 5-environment benchmark speedup chart" />
@@ -236,15 +276,17 @@
     <!-- Section 03: Dual-Vantage Animated Route Visualizer & Live Telemetry -->
     <section class="sec" id="network">
       <div class="sw-wrap">
-        <span class="sw-eyebrow" data-i18n="sec3Eyebrow">03 · Dual-Vantage Speedtest &amp; Live Telemetry</span>
-        <h2 class="sec-title" data-i18n="sec3Title">BGP Anycast Route Visualizer &amp; Browser Probe</h2>
-        <p class="sec-desc" data-i18n="sec3Desc">
-          Switch vantage points to compare real public-internet packet paths to this exact GitHub Pages site, then run a live 5-request HTTPS probe directly from your browser.
-        </p>
+        <div class="reveal-item">
+          <span class="sw-eyebrow" data-i18n="sec3Eyebrow">03 · Dual-Vantage Speedtest &amp; Live Telemetry</span>
+          <h2 class="sec-title" data-i18n="sec3Title">BGP Anycast Route Visualizer &amp; Browser Probe</h2>
+          <p class="sec-desc" data-i18n="sec3Desc">
+            Switch vantage points to compare real public-internet packet paths to this exact GitHub Pages site, then run a live 5-request HTTPS probe directly from your browser.
+          </p>
+        </div>
 
-        <div class="net-stage-wrap">
-          <div class="ambient-orb" style="width:260px;height:260px;top:-24px;left:6%;background:var(--color-orb-1);" aria-hidden="true"></div>
-          <div class="ambient-orb" style="width:220px;height:220px;bottom:-24px;right:6%;background:var(--color-orb-2);" aria-hidden="true"></div>
+        <div class="net-stage-wrap reveal-item" style="--reveal-delay:80ms;">
+          <div class="ambient-orb orb-a" style="width:260px;height:260px;top:-24px;left:6%;background:var(--color-orb-1);" aria-hidden="true"></div>
+          <div class="ambient-orb orb-b" style="width:220px;height:220px;bottom:-24px;right:6%;background:var(--color-orb-2);" aria-hidden="true"></div>
 
           <div class="net-stage liquid-glass">
             <div class="vantage-head">
@@ -252,14 +294,17 @@
                 <button type="button" data-vantage="us" class="is-active" aria-pressed="true" data-i18n="vantageUS">US West (LA Edge · Direct BGP)</button>
                 <button type="button" data-vantage="cn" aria-pressed="false" data-i18n="vantageCN">CN East (Shanghai Cloud · Trans-Pacific)</button>
               </div>
-              <span class="sw-badge sw-badge-live sw-mono" id="vantage-badge">0.66 ms avg · 0% loss · TTL 59</span>
+              <span class="sw-badge sw-badge-live sw-mono">
+                <span class="live-beacon" aria-hidden="true"></span>
+                <span id="vantage-badge">0.66 ms avg · 0% loss · TTL 59</span>
+              </span>
             </div>
 
             <p class="card-p" id="vantage-summary" style="color:var(--color-text);"></p>
 
             <!-- Animated SVG Hop-by-Hop BGP Route Visualizer -->
             <div class="route-svg-box">
-              <svg class="route-svg" id="route-svg" viewBox="0 0 880 142" role="img" aria-label="Animated packet flow across BGP Anycast hops"></svg>
+              <svg class="route-svg" id="route-svg" viewBox="0 0 880 144" role="img" aria-label="Animated packet flow across BGP Anycast hops"></svg>
             </div>
 
             <!-- Proportional Stage Breakdown Bar -->
@@ -298,7 +343,7 @@
               <div style="display:flex;flex-direction:column;gap:4px;max-width:52ch;">
                 <strong style="font-size:14.5px;color:var(--color-text);" data-i18n="probeTitle">Live Browser HTTPS Fetch Probe (5×)</strong>
                 <span class="card-p" style="font-size:13px;" data-i18n="probeSub">Measures real uncached round-trips from your current network to this Fastly/GitHub Pages edge.</span>
-                <span class="sw-mono" id="probe-stats" style="font-size:12px;color:var(--color-primary);margin-top:2px;">Ready · 5 uncached probes</span>
+                <span class="sw-mono" id="probe-stats" style="font-size:12px;font-weight:700;color:var(--color-primary);margin-top:2px;">Ready · 5 uncached probes</span>
               </div>
               <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
                 <div class="spark-bars" id="spark-bars" aria-label="Probe latency spark bars" style="padding-bottom:14px;">
@@ -314,7 +359,7 @@
           </div>
         </div>
 
-        <h3 class="card-h3" style="margin-top:28px;" data-i18n="evHeading">Captured Charts &amp; Wireshark Traces (Click to Zoom)</h3>
+        <h3 class="card-h3 reveal-item" style="margin-top:28px;" data-i18n="evHeading">Captured Charts &amp; Wireshark Traces (Click to Zoom)</h3>
         <div class="evidence-strip" id="evidence-strip"></div>
       </div>
     </section>
@@ -322,15 +367,17 @@
     <!-- Section 04: VPS, Domains & Systems Field Notes + Scroll-Driven ReadingHighlight -->
     <section class="sec" id="vps-notes">
       <div class="sw-wrap">
-        <span class="sw-eyebrow sw-eyebrow-accent" data-i18n="sec4Eyebrow">04 · VPS, Domains &amp; Systems Field Notes</span>
-        <h2 class="sec-title" data-i18n="sec4Title">Lessons From Keeping Servers &amp; Domains Alive</h2>
-        <p class="sec-desc" data-i18n="sec4Desc">
-          Sanitized, candid notes from running multi-region cloud nodes, custom DNS chains, reverse proxies, and late-night debugging sessions.
-        </p>
+        <div class="reveal-item">
+          <span class="sw-eyebrow sw-eyebrow-accent" data-i18n="sec4Eyebrow">04 · VPS, Domains &amp; Systems Field Notes</span>
+          <h2 class="sec-title" data-i18n="sec4Title">Lessons From Keeping Servers &amp; Domains Alive</h2>
+          <p class="sec-desc" data-i18n="sec4Desc">
+            Sanitized, candid notes from running multi-region cloud nodes, custom DNS chains, reverse proxies, and late-night debugging sessions.
+          </p>
+        </div>
 
         <div class="grid-2" id="vps-grid"></div>
 
-        <div class="reflection-box">
+        <div class="reflection-box spotlight-hover reveal-item" style="--reveal-delay:80ms;">
           <div class="note-kicker" data-i18n="reflKicker">PERSONAL NOTE · SCROLL TO ILLUMINATE</div>
           <p class="card-p" style="margin-top:10px;font-size:15px;line-height:1.85;color:var(--color-text);" data-i18n="reflP1"></p>
           <p class="card-p" style="margin-top:10px;font-size:15px;line-height:1.85;color:var(--color-text);">
@@ -343,10 +390,12 @@
     <!-- Section 05: Connect -->
     <section class="sec" id="contact">
       <div class="sw-wrap">
-        <span class="sw-eyebrow" data-i18n="sec5Eyebrow">05 · Connect</span>
-        <h2 class="sec-title" data-i18n="sec5Title">Explore More or Say Hi</h2>
+        <div class="reveal-item">
+          <span class="sw-eyebrow" data-i18n="sec5Eyebrow">05 · Connect</span>
+          <h2 class="sec-title" data-i18n="sec5Title">Explore More or Say Hi</h2>
+        </div>
 
-        <div class="sw-card-feature connect-card">
+        <div class="sw-card-feature connect-card spotlight-hover reveal-item" style="--reveal-delay:60ms;">
           <p class="sec-desc" style="margin:0;max-width:56ch;" data-i18n="sec5Desc"></p>
           <div class="connect-actions">
             <a class="sw-btn sw-btn-primary" href="mailto:ran.an24@student.xjtlu.edu.cn" data-i18n="emailBtn">Email Ran An</a>
