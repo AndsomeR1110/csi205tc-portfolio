@@ -29,7 +29,7 @@ window.PORTFOLIO_DATA = {
       deskReset: "Reset",
       tileBoxPill: "Pull Box",
       tileBoxUnit: "labs",
-      tileBoxSub: "Open a random chart card →",
+      tileBoxSub: "Open a random lab →",
       tilePingPill: "Live RTT",
       tilePingBtn: "Ping Edge →",
       tilePingIdle: "Real browser HTTPS probe",

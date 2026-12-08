@@ -654,6 +654,14 @@
         var pct = Math.max(0, Math.min(1, raw)) * 100;
         mark.style.setProperty("--mark-pct", pct.toFixed(1) + "%");
       }
+      /* Ensure anchor jumps or fast scrolls reveal everything above/in viewport */
+      var pending = document.querySelectorAll(".reveal-item:not(.is-revealed)");
+      var viewH = window.innerHeight || 800;
+      for (var p = 0; p < pending.length; p++) {
+        if (pending[p].getBoundingClientRect().top < viewH * 1.04) {
+          pending[p].classList.add("is-revealed");
+        }
+      }
     }
 
     window.addEventListener("scroll", function () {
