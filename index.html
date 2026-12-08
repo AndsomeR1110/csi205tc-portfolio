@@ -3,512 +3,452 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Personal academic portfolio of Ran An (AndsomeR), Academy of Artificial Intelligence and Advanced Technology (AIAT), XJTLU Taicang — Networking, Distributed Computing, and Machine Learning." />
-  <title>Ran An (AndsomeR) | Academic Portfolio &amp; Systems Garden</title>
-  <link rel="stylesheet" href="css/theme-vanilla.css" />
-  <link rel="stylesheet" href="css/style.css" />
-  <!-- Anti-flicker theme initialization (Sakura & Wisteria Mist UI v2) -->
+  <meta name="description" content="Ran An (AndsomeR) — Networks, Distributed Systems & VPS Sub-Branch for CSI205TC (XJTLU Taicang AIAT). Real Wireshark captures, BGP Anycast speedtests, 4-node physical Spark cluster, and VPS field notes." />
+  <meta name="author" content="Ran An (2469866)" />
+  <title>Ran An · AndsomeR Networks, Clusters &amp; VPS Sub-Branch (CSI205TC)</title>
   <script>
     (function () {
-      var d = document.documentElement;
-      var m = window.matchMedia("(prefers-color-scheme: dark)");
-      function applyTheme() {
-        var pref = null;
-        try { pref = localStorage.getItem("portfolio-theme"); } catch (e) {}
-        var resolved = pref === "dark" || (pref !== "light" && m.matches) ? "dark" : "light";
-        d.setAttribute("data-theme", resolved);
-      }
-      applyTheme();
-      window.__applyTheme = applyTheme;
-      try { m.addEventListener("change", applyTheme); } catch (e) {}
+      try {
+        var t = localStorage.getItem("portfolio-theme") || "system";
+        var dark = t === "dark" || (t === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+        var lang = localStorage.getItem("portfolio-lang");
+        if (lang === "zh") document.documentElement.lang = "zh-CN";
+      } catch (e) {}
     })();
   </script>
+  <link rel="stylesheet" href="css/theme-vanilla.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="sw-page">
-  <!-- Sticky Glass Header -->
-  <header class="glass site-header">
+<body>
+  <!-- Sticky Top Header (.glass — Level 1 frosted mist) -->
+  <header class="site-header glass">
     <div class="sw-wrap header-inner">
-      <a class="brand" href="#top" aria-label="Ran An Home">
+      <a class="brand" href="#top" aria-label="Ran An home">
         <span class="brand-mark" aria-hidden="true">R</span>
         <span class="brand-text">
           <span class="brand-name">Ran An</span>
-          <span class="brand-sub">AndsomeR &middot; AIAT</span>
+          <span class="brand-sub" data-i18n="brandSub">AndsomeR · Net &amp; VPS Branch</span>
         </span>
       </a>
 
-      <nav class="desk-only nav-links" aria-label="Primary Navigation">
-        <a class="nav-link is-active" href="#about">About</a>
-        <a class="nav-link" href="#education">Education</a>
-        <a class="nav-link" href="#projects">Projects</a>
-        <a class="nav-link" href="#network">Network</a>
-        <a class="nav-link" href="#contact">Contact</a>
+      <nav class="nav-links desk-only" aria-label="Primary navigation">
+        <a class="nav-link" href="#projects" data-nav="projects" data-i18n="nav.projects">Lab Gallery</a>
+        <a class="nav-link" href="#cw2-lab" data-nav="cw2-lab" data-i18n="nav.cw2">CW2 Cluster</a>
+        <a class="nav-link" href="#network" data-nav="network" data-i18n="nav.network">Speed &amp; Routes</a>
+        <a class="nav-link" href="#vps-notes" data-nav="vps-notes" data-i18n="nav.vps">VPS Notes</a>
+        <a class="nav-link" href="#contact" data-nav="contact" data-i18n="nav.contact">Connect</a>
       </nav>
 
       <div class="header-actions">
-        <div class="sw-seg" role="group" aria-label="Appearance theme" id="theme-seg">
-          <button type="button" data-theme-pref="light" aria-label="Switch to Light theme">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
-            <span class="seg-lbl">Light</span>
+        <!-- EN / 中文 Language Switcher -->
+        <div class="sw-seg lang-seg" id="lang-seg" role="group" aria-label="Language switcher">
+          <button type="button" data-lang="en" class="is-active" aria-pressed="true">EN</button>
+          <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+
+        <!-- 3-State Circular View-Transition Theme Switcher -->
+        <div class="sw-seg" id="theme-seg" role="group" aria-label="Theme mode">
+          <button type="button" data-theme-choice="light" aria-pressed="false" title="Light mode">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <span class="seg-lbl" data-i18n="theme.light">Light</span>
           </button>
-          <button type="button" data-theme-pref="dark" aria-label="Switch to Dark theme">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.5A8.5 8.5 0 0 1 9.5 3.1 8.5 8.5 0 1 0 20.9 14.5z"></path></svg>
-            <span class="seg-lbl">Dark</span>
+          <button type="button" data-theme-choice="dark" aria-pressed="false" title="Dark mode">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span class="seg-lbl" data-i18n="theme.dark">Dark</span>
           </button>
-          <button type="button" data-theme-pref="system" aria-label="Follow system theme">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
-            <span class="seg-lbl">Auto</span>
+          <button type="button" data-theme-choice="system" class="is-active" aria-pressed="true" title="Follow system">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            <span class="seg-lbl" data-i18n="theme.system">Auto</span>
           </button>
         </div>
       </div>
     </div>
   </header>
 
-  <main id="top" class="sw-wrap">
-    <!-- 00 / Liquid-Glass Hero Stage -->
+  <main id="top" class="sw-page">
+    <!-- Hero Liquid-Glass Stage + Interactive Inertia Physics Desk -->
     <section class="hero-sec">
-      <div aria-hidden="true" class="ambient-orb" style="width:360px;height:360px;right:3%;top:-34px;background:var(--color-orb-1);"></div>
-      <div aria-hidden="true" class="ambient-orb" style="width:290px;height:290px;left:1%;top:150px;background:var(--color-orb-2);"></div>
-      <div aria-hidden="true" class="ambient-orb" style="width:250px;height:210px;left:34%;bottom:-48px;background:var(--color-orb-3);"></div>
+      <div class="sw-wrap" style="position:relative;">
+        <div class="ambient-orb" style="width:280px;height:280px;top:-40px;right:8%;background:var(--color-orb-1);" aria-hidden="true"></div>
+        <div class="ambient-orb" style="width:240px;height:240px;bottom:-30px;left:4%;background:var(--color-orb-2);" aria-hidden="true"></div>
+        <div class="ambient-orb" style="width:200px;height:200px;top:35%;left:45%;background:var(--color-orb-4);" aria-hidden="true"></div>
 
-      <div class="liquid-glass hero-stage">
-        <div class="hero-main">
-          <span class="sw-eyebrow">XJTLU Entrepreneur College (Taicang) &middot; AIAT</span>
-          <h1 class="hero-title">
-            Ran An &mdash; Networking &amp;<br />
-            <span class="scribble-wrap" id="scribble-box" tabindex="0">
-              <span>Distributed Systems</span>
-              <svg class="scribble-svg" viewBox="0 0 360 66" preserveAspectRatio="none" aria-hidden="true">
-                <path fill="none" stroke="var(--color-coral-bright)" stroke-width="2.4" stroke-linecap="round" d="M 14 35 C 24 10, 326 8, 346 31 C 356 50, 36 58, 18 39" />
-                <path fill="none" stroke="var(--color-accent-bright)" stroke-width="1.5" stroke-linecap="round" d="M 340 28 C 322 52, 24 54, 14 32 C 10 15, 314 11, 330 24" />
-              </svg>
-            </span>
-          </h1>
-          <p class="hero-sub">
-            Undergraduate student in <mark class="reading-mark">Data Science &amp; Distributed Computing</mark> at
-            the Academy of Artificial Intelligence and Advanced Technology (AIAT). Designing socket protocols,
-            Hadoop/Spark data pipelines, applied MLlib classifiers, and calm editorial interfaces.
+        <div class="hero-stage liquid-glass animate-soft-enter">
+          <div class="hero-main">
+            <div class="hero-eyebrows">
+              <span class="sw-eyebrow" data-i18n="heroEyebrow1">AndsomeR · Network &amp; Systems Sub-Branch</span>
+              <span class="sw-eyebrow sw-eyebrow-coral" data-i18n="heroEyebrow2">XJTLU Taicang · AIAT</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span data-i18n="heroTitlePrefix">Packets, Clusters &amp;</span>
+              <span class="scribble-wrap" id="scribble-trigger" role="button" tabindex="0" title="Click to redraw sakura highlight">
+                <span data-i18n="heroTitleScribble">Quiet Systems</span>
+                <svg class="scribble-svg" viewBox="0 0 220 62" preserveAspectRatio="none" aria-hidden="true">
+                  <path id="scribble-path" d="M 16 14 C 58 2, 168 3, 206 18 C 218 28, 212 48, 174 54 C 118 61, 34 57, 12 42 C 2 32, 8 17, 46 11" fill="none" stroke="var(--color-coral-bright)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" />
+                </svg>
+              </span>
+            </h1>
+
+            <p class="hero-sub" data-i18n-html="heroSub">
+              A dedicated GitHub Pages sub-branch of my digital garden (<code class="inline-code">andsomer.com</code>) — archiving real Wireshark captures, dual-vantage BGP speedtests, a 4-laptop physical Hadoop/Spark cluster, and late-night <mark class="reading-mark">VPS &amp; domain field notes</mark>.
+            </p>
+
+            <div class="hero-cta">
+              <a class="sw-btn sw-btn-primary" href="#projects" data-i18n="ctaPrimary">Explore Visual Labs</a>
+              <a class="sw-btn sw-btn-secondary" href="#network" data-i18n="ctaSecondary">Live Route &amp; Speed Lab</a>
+              <a class="chase-link" href="https://andsomer.com/" target="_blank" rel="noopener noreferrer">
+                <span class="chase-text" data-i18n="ctaGarden">Main Digital Garden</span>
+                <span class="fly-arrow-box" aria-hidden="true">
+                  <svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                  <svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </span>
+              </a>
+            </div>
+
+            <div class="hero-stats" id="hero-stats"></div>
+          </div>
+
+          <!-- Right Column: Inertia-Draggable 4-Tile Physics Desk -->
+          <div class="desk-wrap">
+            <div class="desk-bar">
+              <span class="desk-hint">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
+                <span data-i18n="deskHint">Interactive Desk · Drag or toss tiles</span>
+              </span>
+              <button type="button" class="sw-btn sw-btn-chip" id="desk-reset" data-i18n="deskReset">Reset</button>
+            </div>
+
+            <div class="desk-tray dotted-tray" id="desk-tray">
+              <!-- Tile 1: Taicang Live Clock -> GitHub -->
+              <article class="phys-tile" data-tile="clock" tabindex="0" role="button" aria-label="Taicang live clock and GitHub repository">
+                <div class="tile-kicker is-plum">
+                  <span data-i18n="tileClockKicker">Taicang · Local Node</span>
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </div>
+                <div class="tile-main sw-mono" id="clock-readout">12<span class="blink-colon">:</span>00<span class="blink-colon">:</span>00</div>
+                <div class="tile-sub" data-i18n="tileClockSub">Hover for GitHub · UTC+8</div>
+              </article>
+
+              <!-- Tile 2: MaskedWordFlip Growth Card -->
+              <article class="phys-tile" data-tile="flip" tabindex="0" role="button" aria-label="Click to flip growth milestone">
+                <div class="tile-kicker">
+                  <span data-i18n="tileFlipKicker">Growth Flip · Click</span>
+                  <span class="sw-mono" id="flip-index">1/3</span>
+                </div>
+                <div class="tile-main">
+                  <div class="flip-window"><span class="flip-line" id="flip-line-1"></span></div>
+                  <div class="flip-window"><span class="flip-line" id="flip-line-2" style="color:var(--color-primary);"></span></div>
+                </div>
+                <div class="tile-sub sw-mono">WAAPI Two-Beat Flip</div>
+              </article>
+
+              <!-- Tile 3: Quick Live Edge Ping -->
+              <article class="phys-tile" data-tile="ping" tabindex="0" role="button" aria-label="Measure live HTTPS round-trip latency">
+                <div class="tile-kicker is-amber">
+                  <span data-i18n="tilePingKicker">Live Browser Ping</span>
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <div class="tile-main sw-mono" id="tile-ping-val" data-i18n="tilePingBtn">Ping This Edge →</div>
+                <div class="tile-sub" id="tile-ping-sub" data-i18n="tilePingIdle">Click to measure real HTTPS RTT from your browser</div>
+              </article>
+
+              <!-- Tile 4: Random Lab Blind Box -->
+              <article class="phys-tile" data-tile="box" tabindex="0" role="button" aria-label="Open a random experiment detail modal">
+                <div class="tile-kicker is-plum">
+                  <span data-i18n="tileBoxKicker">Random Experiment</span>
+                  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+                </div>
+                <div class="tile-main" data-i18n="tileBoxTitle">Open a Random Lab</div>
+                <div class="tile-sub" data-i18n="tileBoxSub">Pull a chart-backed CW1/CW2/VPS card</div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Visual Experiment & Infra Gallery -->
+    <section class="sec" id="projects">
+      <div class="sw-wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sw-eyebrow" data-i18n="sec1Eyebrow">01 · Visual Experiment &amp; Infra Gallery</span>
+            <h2 class="sec-title" data-i18n="sec1Title">Coursework Labs, Clusters &amp; VPS Deployments</h2>
+            <p class="sec-desc" data-i18n="sec1Desc">
+              Every card pairs real experimental charts, decoded frames, or production app screenshots with full multi-image galleries and architecture notes inside the modal.
+            </p>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="filter-bar" id="filter-bar" role="group" aria-label="Category filter">
+            <button type="button" class="sw-fchip is-active" data-filter="all" aria-pressed="true" data-i18n="filters.all">All</button>
+            <button type="button" class="sw-fchip" data-filter="networking" aria-pressed="false" data-i18n="filters.networking">Networking &amp; VPS</button>
+            <button type="button" class="sw-fchip" data-filter="distributed" aria-pressed="false" data-i18n="filters.distributed">Distributed &amp; CW2</button>
+            <button type="button" class="sw-fchip" data-filter="ml" aria-pressed="false" data-i18n="filters.ml">Machine Learning</button>
+            <button type="button" class="sw-fchip" data-filter="web" aria-pressed="false" data-i18n="filters.web">Self-Hosted Apps</button>
+          </div>
+
+          <div class="search-wrap">
+            <label for="project-search" class="sr-only">Search experiments</label>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="project-search" placeholder="Search TCP, Spark, CW2, VPS, TLS..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="grid-3" id="project-grid" aria-live="polite"></div>
+        <p id="empty-state" class="card-p" style="margin-top:20px;text-align:center;" hidden>No matching experiments found.</p>
+      </div>
+    </section>
+
+    <!-- Section 02: CSI205TC Coursework 2 Physical Cluster Spotlight -->
+    <section class="sec" id="cw2-lab">
+      <div class="sw-wrap">
+        <span class="sw-eyebrow sw-eyebrow-coral" data-i18n="sec2Eyebrow">02 · CSI205TC Coursework 2 Spotlight</span>
+        <h2 class="sec-title" data-i18n="sec2Title">4-Node Physical Wi-Fi Cluster on 4.62 Million Reviews</h2>
+        <p class="sec-desc" data-i18n="sec2Desc">
+          Instead of stopping at single-machine Docker, our team wired four physical laptops over wireless LAN with HDFS 3.5.0 &amp; Apache Spark 3.5.9 to clean, join, and benchmark 4.62M Amazon Video_Games reviews.
+        </p>
+
+        <div class="spotlight-stage">
+          <div class="cw2-viewer">
+            <button type="button" class="cw2-main-img-btn" id="cw2-zoom-btn" aria-label="Zoom active CW2 chart">
+              <img id="cw2-main-img" src="assets/cw2_bench.webp" alt="CW2 5-environment benchmark speedup chart" />
+            </button>
+            <p class="modal-caption" id="cw2-caption"></p>
+            <div class="cw2-thumbs" id="cw2-thumbs" role="tablist" aria-label="CW2 figure selector"></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="cw2-kpi-grid" id="cw2-kpis"></div>
+            <blockquote class="sw-quote" style="margin:0;" data-i18n="cw2Quote"></blockquote>
+            <div>
+              <button type="button" class="sw-btn sw-btn-coral" id="cw2-open-modal" data-i18n="detailsBtn">Inspect Charts →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Dual-Vantage Animated Route Visualizer & Live Telemetry -->
+    <section class="sec" id="network">
+      <div class="sw-wrap">
+        <span class="sw-eyebrow" data-i18n="sec3Eyebrow">03 · Dual-Vantage Speedtest &amp; Live Telemetry</span>
+        <h2 class="sec-title" data-i18n="sec3Title">BGP Anycast Route Visualizer &amp; Browser Probe</h2>
+        <p class="sec-desc" data-i18n="sec3Desc">
+          Switch vantage points to compare real public-internet packet paths to this exact GitHub Pages site, then run a live 5-request HTTPS probe directly from your browser.
+        </p>
+
+        <div class="net-stage-wrap">
+          <div class="ambient-orb" style="width:260px;height:260px;top:-24px;left:6%;background:var(--color-orb-1);" aria-hidden="true"></div>
+          <div class="ambient-orb" style="width:220px;height:220px;bottom:-24px;right:6%;background:var(--color-orb-2);" aria-hidden="true"></div>
+
+          <div class="net-stage liquid-glass">
+            <div class="vantage-head">
+              <div class="sw-seg" id="vantage-seg" role="group" aria-label="Network vantage selector">
+                <button type="button" data-vantage="us" class="is-active" aria-pressed="true" data-i18n="vantageUS">US West (LA Edge · Direct BGP)</button>
+                <button type="button" data-vantage="cn" aria-pressed="false" data-i18n="vantageCN">CN East (Shanghai Cloud · Trans-Pacific)</button>
+              </div>
+              <span class="sw-badge sw-badge-live sw-mono" id="vantage-badge">0.66 ms avg · 0% loss · TTL 59</span>
+            </div>
+
+            <p class="card-p" id="vantage-summary" style="color:var(--color-text);"></p>
+
+            <!-- Animated SVG Hop-by-Hop BGP Route Visualizer -->
+            <div class="route-svg-box">
+              <svg class="route-svg" id="route-svg" viewBox="0 0 880 142" role="img" aria-label="Animated packet flow across BGP Anycast hops"></svg>
+            </div>
+
+            <!-- Proportional Stage Breakdown Bar -->
+            <div class="stage-bars">
+              <div class="stage-bar-track" aria-label="HTTPS stage timing breakdown">
+                <div class="stage-seg seg-dns" id="seg-dns" style="width:39%;"></div>
+                <div class="stage-seg seg-tcp" id="seg-tcp" style="width:1%;"></div>
+                <div class="stage-seg seg-tls" id="seg-tls" style="width:3%;"></div>
+                <div class="stage-seg seg-ttfb" id="seg-ttfb" style="width:57%;"></div>
+              </div>
+              <div class="stage-legend" id="stage-legend"></div>
+            </div>
+
+            <!-- Live Client Connection Snapshot (Navigation Timing API) -->
+            <dl class="kv-grid" aria-label="Live Client Connection Snapshot">
+              <div class="kv-item">
+                <dt>Served Host</dt>
+                <dd id="meta-host">—</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Protocol / ALPN</dt>
+                <dd id="meta-proto">—</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Resolved Path</dt>
+                <dd id="meta-path">—</dd>
+              </div>
+              <div class="kv-item">
+                <dt>Client Navigation Timing</dt>
+                <dd id="meta-timing">—</dd>
+              </div>
+            </dl>
+
+            <!-- Interactive 5x Browser Live HTTPS Fetch Probe -->
+            <div class="probe-panel">
+              <div style="display:flex;flex-direction:column;gap:4px;max-width:52ch;">
+                <strong style="font-size:14.5px;color:var(--color-text);" data-i18n="probeTitle">Live Browser HTTPS Fetch Probe (5×)</strong>
+                <span class="card-p" style="font-size:13px;" data-i18n="probeSub">Measures real uncached round-trips from your current network to this Fastly/GitHub Pages edge.</span>
+                <span class="sw-mono" id="probe-stats" style="font-size:12px;color:var(--color-primary);margin-top:2px;">Ready · 5 uncached probes</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+                <div class="spark-bars" id="spark-bars" aria-label="Probe latency spark bars" style="padding-bottom:14px;">
+                  <div class="spark-bar" style="height:10px;"><span>#1</span></div>
+                  <div class="spark-bar" style="height:10px;"><span>#2</span></div>
+                  <div class="spark-bar" style="height:10px;"><span>#3</span></div>
+                  <div class="spark-bar" style="height:10px;"><span>#4</span></div>
+                  <div class="spark-bar" style="height:10px;"><span>#5</span></div>
+                </div>
+                <button type="button" class="sw-btn sw-btn-primary" id="probe-btn" data-i18n="probeBtn">Run 5× Speed Probe</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="card-h3" style="margin-top:28px;" data-i18n="evHeading">Captured Charts &amp; Wireshark Traces (Click to Zoom)</h3>
+        <div class="evidence-strip" id="evidence-strip"></div>
+      </div>
+    </section>
+
+    <!-- Section 04: VPS, Domains & Systems Field Notes + Scroll-Driven ReadingHighlight -->
+    <section class="sec" id="vps-notes">
+      <div class="sw-wrap">
+        <span class="sw-eyebrow sw-eyebrow-accent" data-i18n="sec4Eyebrow">04 · VPS, Domains &amp; Systems Field Notes</span>
+        <h2 class="sec-title" data-i18n="sec4Title">Lessons From Keeping Servers &amp; Domains Alive</h2>
+        <p class="sec-desc" data-i18n="sec4Desc">
+          Sanitized, candid notes from running multi-region cloud nodes, custom DNS chains, reverse proxies, and late-night debugging sessions.
+        </p>
+
+        <div class="grid-2" id="vps-grid"></div>
+
+        <div class="reflection-box">
+          <div class="note-kicker" data-i18n="reflKicker">PERSONAL NOTE · SCROLL TO ILLUMINATE</div>
+          <p class="card-p" style="margin-top:10px;font-size:15px;line-height:1.85;color:var(--color-text);" data-i18n="reflP1"></p>
+          <p class="card-p" style="margin-top:10px;font-size:15px;line-height:1.85;color:var(--color-text);">
+            <span data-i18n="reflP2Pre"></span><span class="scroll-mark" id="scroll-mark" data-i18n="reflP2Mark"></span><span data-i18n="reflP2Post"></span>
           </p>
-          <div class="hero-cta">
-            <a class="sw-btn sw-btn-primary" href="#projects">
-              Explore Projects
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-            </a>
-            <a class="sw-btn sw-btn-secondary" href="#network">Live Connection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Connect -->
+    <section class="sec" id="contact">
+      <div class="sw-wrap">
+        <span class="sw-eyebrow" data-i18n="sec5Eyebrow">05 · Connect</span>
+        <h2 class="sec-title" data-i18n="sec5Title">Explore More or Say Hi</h2>
+
+        <div class="sw-card-feature connect-card">
+          <p class="sec-desc" style="margin:0;max-width:56ch;" data-i18n="sec5Desc"></p>
+          <div class="connect-actions">
+            <a class="sw-btn sw-btn-primary" href="mailto:ran.an24@student.xjtlu.edu.cn" data-i18n="emailBtn">Email Ran An</a>
+            <a class="sw-btn sw-btn-secondary" href="https://github.com/AndsomeR1110/csi205tc-portfolio" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
             <a class="chase-link" href="https://andsomer.com/" target="_blank" rel="noopener noreferrer">
-              <span class="chase-text">Digital Garden</span>
+              <span class="chase-text">andsomer.com</span>
               <span class="fly-arrow-box" aria-hidden="true">
-                <svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg>
-                <svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+                <svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                <svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
               </span>
             </a>
           </div>
         </div>
-
-        <aside class="hero-aside" aria-label="Academic Profile Snapshot">
-          <div class="aside-top">
-            <strong style="font-size:14px;color:var(--color-text);">Profile Snapshot</strong>
-            <span class="sw-mono" id="taicang-clock" style="font-size:11.5px;color:var(--color-accent);">UTC+8 &middot; Taicang</span>
-          </div>
-          <div class="aside-rows">
-            <div class="aside-row">
-              <span>Affiliation</span>
-              <strong>XJTLU Taicang (AIAT)</strong>
-            </div>
-            <div class="aside-row">
-              <span>Module</span>
-              <strong>CSI205TC CW1</strong>
-            </div>
-            <div class="aside-row">
-              <span>Focus</span>
-              <strong>Networks &middot; Spark &middot; ML</strong>
-            </div>
-            <div class="aside-row">
-              <span>Deployment</span>
-              <span class="sw-badge sw-badge-live">GitHub Pages &middot; HTTPS</span>
-            </div>
-            <div class="aside-row">
-              <span>Visual Kit</span>
-              <span class="sw-badge sw-badge-coral">Sakura &amp; Wisteria v2</span>
-            </div>
-          </div>
-        </aside>
       </div>
     </section>
 
-    <!-- 01 / About & 02 / Education -->
-    <section id="about" class="sec">
-      <span class="sw-eyebrow sw-eyebrow-coral">01 &middot; Profile &amp; Education</span>
-      <h2 class="sec-title">Systems Craftsmanship Meets Quiet Clarity</h2>
-      <p class="sec-desc">
-        Hand-coded in zero-dependency HTML5, semantic CSS tokens, and vanilla JavaScript &mdash; extending my
-        personal <em>Sakura &amp; Wisteria Mist</em> design language into a lightweight GitHub Pages portfolio
-        for real-world DNS, TCP/TLS 1.3, and HTTP/2 network diagnostics.
-      </p>
-
-      <div class="grid-2" id="education">
-        <article class="sw-card-list pad-card">
-          <span class="card-label">ABOUT ME &middot; ENGINEERING ETHOS</span>
-          <blockquote class="sw-quote" style="margin:2px 0;">
-            &ldquo;Measure packets on the wire, benchmark with reproducible fairness, and keep interfaces
-            <mark class="reading-mark">calm, legible, and inspectable</mark>.&rdquo;
-          </blockquote>
-          <p class="card-p">
-            My coursework and side projects bridge low-level transport mechanics (TCP flow control, UDP
-            fragmentation, BGP Anycast routing) with scalable data processing in Apache Hadoop 3.5 and Apache Spark 3.5.
-          </p>
-        </article>
-
-        <article class="sw-card-list pad-card">
-          <div class="card-meta-row">
-            <span class="card-label">EDUCATION &middot; BENG HONOURS</span>
-            <span class="sw-mono" style="font-size:11.5px;color:var(--color-accent);">2024 &ndash; Present</span>
-          </div>
-          <h3 class="card-h3">Xi&rsquo;an Jiaotong-Liverpool University</h3>
-          <p class="card-p">Academy of Artificial Intelligence and Advanced Technology (AIAT), Taicang Campus</p>
-          <ul class="clean-list">
-            <li><strong>CSI205TC Networking &amp; Distributed Computing:</strong> Socket programming, Wireshark, MapReduce, Hadoop &amp; Spark MLlib.</li>
-            <li><strong>Applied Systems &amp; AI:</strong> Distributed training fundamentals, database engineering, and reproducible benchmarking.</li>
-            <li><strong>Frontend Craft:</strong> Accessible semantic token systems, three-tier glass hierarchy, and zero-runtime static sites.</li>
-          </ul>
-        </article>
+    <footer class="site-footer">
+      <div class="sw-wrap footer-inner">
+        <span>Ran An · Student ID <code class="inline-code">2469866</code> · CSI205TC · XJTLU Taicang (AIAT)</span>
+        <span data-i18n="footerRight">Sakura &amp; Wisteria Mist UI v2 · Bilingual Zero-Build GitHub Pages</span>
       </div>
-    </section>
-
-    <!-- 03 / Selected Work (Solid Cards + QuoteCover + Progressive Disclosure Modal) -->
-    <section id="projects" class="sec">
-      <div class="sec-head">
-        <div>
-          <span class="sw-eyebrow">02 &middot; Selected Work</span>
-          <h2 class="sec-title">Coursework &amp; Engineering Projects</h2>
-        </div>
-        <label class="search-wrap">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-          <span class="sr-only">Filter projects by keyword</span>
-          <input id="project-search" type="search" placeholder="Search projects, protocols, tools..." />
-        </label>
-      </div>
-
-      <div class="controls-row">
-        <div class="filter-bar" role="group" aria-label="Filter projects by category" id="filter-bar">
-          <button type="button" class="sw-fchip is-active" data-filter="all">All <span class="sw-mono" style="font-size:12px;opacity:.75;">6</span></button>
-          <button type="button" class="sw-fchip" data-filter="networking">Networking <span class="sw-mono" style="font-size:12px;opacity:.75;">3</span></button>
-          <button type="button" class="sw-fchip" data-filter="distributed">Distributed <span class="sw-mono" style="font-size:12px;opacity:.75;">2</span></button>
-          <button type="button" class="sw-fchip" data-filter="ml">Machine Learning <span class="sw-mono" style="font-size:12px;opacity:.75;">1</span></button>
-        </div>
-      </div>
-
-      <div class="grid-3" id="project-grid">
-        <!-- Card 1 -->
-        <article class="sw-card-list project-card" data-category="networking" data-project-id="q1-video" data-keywords="tcp udp video streaming sockets opencv wireshark">
-          <button type="button" class="quote-cover cov-mint open-detail" data-project-id="q1-video">
-            <span class="cov-kicker">Q1 &middot; TRANSPORT LAYER</span>
-            <span class="cov-quote">&ldquo;100% delivery under TCP flow control vs. 4.1&times; lower latency under UDP burst.&rdquo;</span>
-          </button>
-          <div class="card-body">
-            <div class="card-meta-row">
-              <span class="card-date">Networking &middot; 2026.12</span>
-              <span class="sw-badge sw-badge-live">Verified</span>
-            </div>
-            <h3 class="card-h3">TCP vs. UDP Video Streaming System</h3>
-            <p class="card-p clamp-2">Length-prefixed TCP framing and MTU-safe UDP chunking benchmarked on loopback with non-truncated Wireshark captures.</p>
-            <div class="tag-row">
-              <span class="sw-tag">Python Sockets</span><span class="sw-tag">OpenCV</span><span class="sw-tag">Wireshark</span>
-            </div>
-            <div class="card-foot">
-              <button type="button" class="sw-btn sw-btn-chip open-detail" data-project-id="q1-video">Details &rarr;</button>
-              <span class="sw-mono" style="font-size:11.5px;color:var(--color-text-muted);">4 .pcapng</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 2 -->
-        <article class="sw-card-list project-card" data-category="networking" data-project-id="q2-pages" data-keywords="github pages dns tls http2 wireshark ping traceroute portfolio">
-          <button type="button" class="quote-cover cov-plum open-detail" data-project-id="q2-pages">
-            <span class="cov-kicker">Q2 &middot; WEB &amp; BGP ANYCAST</span>
-            <span class="cov-quote">&ldquo;0.66 ms from Los Angeles vs. 306 ms across Pacific fiber &mdash; same Anycast IP.&rdquo;</span>
-          </button>
-          <div class="card-body">
-            <div class="card-meta-row">
-              <span class="card-date">Networking &middot; 2026.12</span>
-              <span class="sw-badge sw-badge-live">Live HTTPS</span>
-            </div>
-            <h3 class="card-h3">GitHub Pages &amp; Protocol Diagnostics</h3>
-            <p class="card-p clamp-2">Static Sakura &amp; Wisteria portfolio verified with dual-vantage DNS A/AAAA, ICMP ping, multi-hop traceroute, and TLS 1.3 capture.</p>
-            <div class="tag-row">
-              <span class="sw-tag">HTML5 / CSS3</span><span class="sw-tag">TLS 1.3 &amp; H2</span><span class="sw-tag">GitHub Pages</span>
-            </div>
-            <div class="card-foot">
-              <button type="button" class="sw-btn sw-btn-chip open-detail" data-project-id="q2-pages">Details &rarr;</button>
-              <a class="chase-link" href="https://github.com/AndsomeR1110/csi205tc-portfolio" target="_blank" rel="noopener noreferrer">
-                <span class="chase-text">Repo</span>
-                <span class="fly-arrow-box" aria-hidden="true">
-                  <svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg>
-                  <svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg>
-                </span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 3 -->
-        <article class="sw-card-list project-card" data-category="distributed" data-project-id="q3-mapreduce" data-keywords="python mapreduce wordcount shuffle reduce concurrency gutenberg">
-          <button type="button" class="quote-cover cov-amber open-detail" data-project-id="q3-mapreduce">
-            <span class="cov-kicker">Q3 &middot; PURE PYTHON ENGINE</span>
-            <span class="cov-quote">&ldquo;Explicit Map, Shuffle-Group, and Reduce stages verified 4/4 against Counter.&rdquo;</span>
-          </button>
-          <div class="card-body">
-            <div class="card-meta-row">
-              <span class="card-date">Distributed &middot; 2026.12</span>
-              <span class="sw-badge sw-badge-play">4/4 Tests</span>
-            </div>
-            <h3 class="card-h3">Standard-Library MapReduce Engine</h3>
-            <p class="card-p clamp-2">Zero-dependency MapReduce implementation with disk-materialized split outputs, 150 KB Gutenberg prose test, and empty-file guards.</p>
-            <div class="tag-row">
-              <span class="sw-tag">Python Stdlib</span><span class="sw-tag">MapReduce</span><span class="sw-tag">ThreadPool</span>
-            </div>
-            <div class="card-foot">
-              <button type="button" class="sw-btn sw-btn-chip open-detail" data-project-id="q3-mapreduce">Details &rarr;</button>
-              <span class="sw-mono" style="font-size:11.5px;color:var(--color-text-muted);">27.3 ms</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 4 -->
-        <article class="sw-card-list project-card" data-category="distributed" data-project-id="q4-hadoop-spark" data-keywords="hadoop spark rdd streaming combiner benchmark hdfs sha256">
-          <button type="button" class="quote-cover cov-teal open-detail" data-project-id="q4-hadoop-spark">
-            <span class="cov-kicker">Q4 &middot; CLUSTER ENGINE BENCHMARK</span>
-            <span class="cov-quote">&ldquo;Bit-exact SHA-256 parity; Combiner cuts shuffle bytes by 98.75%.&rdquo;</span>
-          </button>
-          <div class="card-body">
-            <div class="card-meta-row">
-              <span class="card-date">Distributed &middot; 2026.12</span>
-              <span class="sw-badge sw-badge-live">30 Trials</span>
-            </div>
-            <h3 class="card-h3">Hadoop 3.5 vs. Apache Spark 3.5</h3>
-            <p class="card-p clamp-2">Apples-to-apples WordCount benchmark comparing Hadoop Streaming (1-core) against Spark local[1] and local[2] up to 27 MB.</p>
-            <div class="tag-row">
-              <span class="sw-tag">Hadoop 3.5</span><span class="sw-tag">PySpark RDD</span><span class="sw-tag">Benchmark</span>
-            </div>
-            <div class="card-foot">
-              <button type="button" class="sw-btn sw-btn-chip open-detail" data-project-id="q4-hadoop-spark">Details &rarr;</button>
-              <span class="sw-mono" style="font-size:11.5px;color:var(--color-text-muted);">1.53&times; Spark</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 5 -->
-        <article class="sw-card-list project-card" data-category="ml" data-project-id="q5-mllib" data-keywords="spark mllib machine learning gbt random forest logistic regression roc auc adult census">
-          <button type="button" class="quote-cover cov-coral open-detail" data-project-id="q5-mllib">
-            <span class="cov-kicker">Q5 &middot; SPARK MLLIB PIPELINE</span>
-            <span class="cov-quote">&ldquo;0.9257 ROC-AUC on 48,842 rows with native categorical tree indexing.&rdquo;</span>
-          </button>
-          <div class="card-body">
-            <div class="card-meta-row">
-              <span class="card-date">ML Pipeline &middot; 2026.12</span>
-              <span class="sw-badge sw-badge-coral">0.9257 AUC</span>
-            </div>
-            <h3 class="card-h3">Distributed Classification in MLlib</h3>
-            <p class="card-p clamp-2">Leakage-free 3-fold CrossValidator comparing LR, RF, and GBT with majority baseline lift, threshold sweep, and fairness analysis.</p>
-            <div class="tag-row">
-              <span class="sw-tag">Spark MLlib</span><span class="sw-tag">GBT / RF</span><span class="sw-tag">ROC-AUC</span>
-            </div>
-            <div class="card-foot">
-              <button type="button" class="sw-btn sw-btn-chip open-detail" data-project-id="q5-mllib">Details &rarr;</button>
-              <span class="sw-mono" style="font-size:11.5px;color:var(--color-text-muted);">86.95% Acc</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 6 -->
-        <article class="sw-card-list project-card" data-category="networking" data-project-id="personal-garden" data-keywords="personal site digital garden andsomer react tailwind glassmorphism web">
-          <button type="button" class="quote-cover cov-plum open-detail" data-project-id="personal-garden">
-            <span class="cov-kicker">PERSONAL SITE &middot; DESIGN SYSTEM</span>
-            <span class="cov-quote">&ldquo;Sakura &amp; Wisteria Mist &mdash; three-tier glass and zero-green-text discipline.&rdquo;</span>
-          </button>
-          <div class="card-body">
-            <div class="card-meta-row">
-              <span class="card-date">Web Systems &middot; 2026.11</span>
-              <span class="sw-badge sw-badge-live">Production</span>
-            </div>
-            <h3 class="card-h3">AndsomeR Digital Garden (andsomer.com)</h3>
-            <p class="card-p clamp-2">Personal engineering chronicle and interactive demo shelf featuring the Sakura &amp; Wisteria Mist v2 semantic token architecture.</p>
-            <div class="tag-row">
-              <span class="sw-tag">TypeScript</span><span class="sw-tag">Design Tokens</span><span class="sw-tag">Static Web</span>
-            </div>
-            <div class="card-foot">
-              <button type="button" class="sw-btn sw-btn-chip open-detail" data-project-id="personal-garden">Details &rarr;</button>
-              <a class="chase-link" href="https://andsomer.com/" target="_blank" rel="noopener noreferrer">
-                <span class="chase-text">Visit</span>
-                <span class="fly-arrow-box" aria-hidden="true">
-                  <svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg>
-                  <svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg>
-                </span>
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 04 / Technical Stack & Live Protocol Telemetry -->
-    <section id="network" class="sec">
-      <span class="sw-eyebrow sw-eyebrow-accent">03 &middot; Stack &amp; Live Protocol Telemetry</span>
-      <h2 class="sec-title">Skills &amp; Client Connection Snapshot</h2>
-      <p class="sec-desc">
-        Core systems tooling paired with a live browser-side telemetry readout captured from
-        <code class="inline-code">window.location</code> and the Navigation Timing API.
-      </p>
-
-      <div class="grid-3">
-        <div class="sw-card-list pad-card">
-          <div class="skill-top">
-            <span class="tile tile-teal" aria-hidden="true">
-              <svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
-            </span>
-            <h3 class="card-h3">Networking &amp; Protocols</h3>
-          </div>
-          <p class="card-p">TCP/IP, UDP, DNS (A/AAAA/CNAME), HTTP/2, TLS 1.3, Python Sockets, Wireshark, tcpdump, Linux / WSL2</p>
-        </div>
-
-        <div class="sw-card-list pad-card">
-          <div class="skill-top">
-            <span class="tile tile-amber" aria-hidden="true">
-              <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
-            </span>
-            <h3 class="card-h3">Distributed Computing</h3>
-          </div>
-          <p class="card-p">Apache Hadoop 3.5 (HDFS &amp; Streaming), Apache Spark 3.5 (RDD, SQL &amp; MLlib), Parallel Benchmarking</p>
-        </div>
-
-        <div class="sw-card-list pad-card">
-          <div class="skill-top">
-            <span class="tile tile-coral" aria-hidden="true">
-              <svg class="ico ico-lg" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-            </span>
-            <h3 class="card-h3">Languages &amp; Web UI</h3>
-          </div>
-          <p class="card-p">Python, TypeScript/JavaScript, SQL, Java, Bash, Semantic HTML5 &amp; CSS3 Tokens, GitHub Pages CI</p>
-        </div>
-      </div>
-
-      <!-- Liquid-Glass Telemetry Stage -->
-      <div class="telemetry-wrap">
-        <div aria-hidden="true" class="ambient-orb" style="width:280px;height:240px;right:6%;top:-26px;background:var(--color-orb-4);"></div>
-        <div aria-hidden="true" class="ambient-orb" style="width:240px;height:220px;left:4%;bottom:-30px;background:var(--color-orb-1);"></div>
-
-        <div class="liquid-glass telemetry-stage" aria-live="polite">
-          <div class="telemetry-head">
-            <div>
-              <span class="sw-badge sw-badge-live">Live Browser Telemetry</span>
-              <h3 class="card-h3" style="margin-top:8px;">Client Connection Snapshot</h3>
-              <p class="card-p" style="margin-top:3px;">
-                Real-time transport metadata inspected directly from the active browser session over Fastly / GitHub Pages CDN.
-              </p>
-            </div>
-            <span class="sw-mono" id="meta-timing" style="font-size:12px;color:var(--color-text-muted);">Measuring DOM timing...</span>
-          </div>
-
-          <dl class="kv-grid" id="telemetry-output">
-            <div class="kv-item"><dt>Hostname</dt><dd id="meta-host">&mdash;</dd></div>
-            <div class="kv-item"><dt>Protocol</dt><dd id="meta-proto">&mdash;</dd></div>
-            <div class="kv-item"><dt>Path</dt><dd id="meta-path">&mdash;</dd></div>
-            <div class="kv-item"><dt>Next-Hop Protocol</dt><dd id="meta-nexthop">&mdash;</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 / Connect -->
-    <section id="contact" class="sec">
-      <span class="sw-eyebrow">04 &middot; Connect</span>
-      <h2 class="sec-title">Get in Touch</h2>
-      <div class="sw-card-list connect-card" style="margin-top:16px;">
-        <div style="max-width:56ch;">
-          <p class="card-p">
-            Open to academic collaboration, distributed systems experiments, and software engineering discussions at XJTLU Taicang.
-          </p>
-        </div>
-        <div class="connect-actions">
-          <a class="sw-btn sw-btn-primary" href="mailto:ran.an24@student.xjtlu.edu.cn">Email Ran An</a>
-          <a class="chase-link" href="https://github.com/AndsomeR1110" target="_blank" rel="noopener noreferrer">
-            <span class="chase-text">GitHub (@AndsomeR1110)</span>
-            <span class="fly-arrow-box" aria-hidden="true">
-              <svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg>
-              <svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg>
-            </span>
-          </a>
-          <a class="chase-link" href="https://andsomer.com/" target="_blank" rel="noopener noreferrer">
-            <span class="chase-text">andsomer.com</span>
-            <span class="fly-arrow-box" aria-hidden="true">
-              <svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg>
-              <svg class="ico" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg>
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
+    </footer>
   </main>
 
-  <footer class="site-footer">
-    <div class="sw-wrap footer-inner">
-      <span class="sw-mono">&copy; <span id="year">2026</span> Ran An (AndsomeR) &middot; CSI205TC GitHub Pages</span>
-      <span>Built with Sakura &amp; Wisteria Mist UI v2 &middot; Zero External Build Dependencies</span>
-    </div>
-  </footer>
-
-  <!-- Mobile Bottom Liquid Capsule Nav (< 1024px) -->
-  <nav class="mob-only botnav-fixed" aria-label="Mobile Navigation">
-    <div class="liquid-glass botnav-inner">
-      <a class="botnav-item is-active" href="#top">
-        <span class="botnav-pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>
-        <span>Home</span>
+  <!-- Mobile Bottom Liquid-Glass Capsule Navigation (< 1024px) -->
+  <nav class="botnav-fixed mob-only" aria-label="Mobile navigation">
+    <div class="botnav-inner liquid-glass">
+      <a class="botnav-item is-active" href="#top" data-nav="top">
+        <span class="botnav-pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+        <span data-i18n="mob.home">Home</span>
       </a>
-      <a class="botnav-item" href="#about">
-        <span class="botnav-pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"></path></svg></span>
-        <span>About</span>
+      <a class="botnav-item" href="#projects" data-nav="projects">
+        <span class="botnav-pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <span data-i18n="mob.projects">Labs</span>
       </a>
-      <a class="botnav-item" href="#projects">
-        <span class="botnav-pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></span>
-        <span>Work</span>
+      <a class="botnav-item" href="#cw2-lab" data-nav="cw2-lab">
+        <span class="botnav-pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="6" rx="2"/><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6 7h.01M6 17h.01"/></svg></span>
+        <span data-i18n="mob.cw2">CW2</span>
       </a>
-      <a class="botnav-item" href="#network">
-        <span class="botnav-pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18"></path></svg></span>
-        <span>Network</span>
+      <a class="botnav-item" href="#network" data-nav="network">
+        <span class="botnav-pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+        <span data-i18n="mob.network">Net</span>
+      </a>
+      <a class="botnav-item" href="#vps-notes" data-nav="vps-notes">
+        <span class="botnav-pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        <span data-i18n="mob.vps">VPS</span>
       </a>
     </div>
   </nav>
 
-  <!-- Progressive-Disclosure Glass-Strong Project Detail Modal -->
-  <div id="project-modal" class="sw-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="sw-dialog glass-strong animate-soft-enter">
+  <!-- Centered Multi-Image Project Detail Modal (.glass-strong) -->
+  <div class="sw-overlay" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="sw-dialog glass-strong">
       <div class="modal-head">
-        <div style="min-width:0;display:flex;flex-direction:column;gap:6px;">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <span id="modal-badge" class="sw-badge sw-badge-live">Verified</span>
-            <span id="modal-sub" class="sw-mono" style="font-size:12px;color:var(--color-text-muted);">CSI205TC</span>
-          </div>
-          <h2 id="modal-title" class="sw-serif" style="margin:0;font-size:clamp(20px,3vw,25px);line-height:1.35;color:var(--color-text);">Project Details</h2>
+        <div>
+          <span class="sw-eyebrow" id="modal-pill">Q1</span>
+          <h3 class="card-h3" id="modal-title" style="margin-top:8px;font-size:20px;"></h3>
         </div>
-        <button type="button" id="modal-close-x" class="modal-close" aria-label="Close modal">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        <button type="button" class="modal-close" id="modal-close-x" aria-label="Close modal">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <div id="modal-body" class="modal-body">
-        <div id="modal-kv" class="modal-kv"></div>
-        <blockquote id="modal-quote" class="sw-quote" style="margin:0;"></blockquote>
-        <details class="sw-fold" id="modal-fold">
-          <summary>Technical Architecture &amp; Verification Notes <svg class="ico sw-chevron" viewBox="0 0 24 24" aria-hidden="true" style="transition:transform .2s;"><path d="M6 9l6 6 6-6"></path></svg></summary>
-          <div id="modal-tech" style="padding:0 18px 16px;font-size:13.8px;line-height:1.75;color:var(--color-text-muted);"></div>
+      <div class="modal-body" id="modal-body">
+        <div class="modal-gallery">
+          <div class="modal-main-frame" id="modal-main-frame" role="button" tabindex="0" title="Click to inspect full resolution">
+            <img id="modal-main-img" src="" alt="" />
+          </div>
+          <div class="modal-caption" id="modal-caption"></div>
+          <div class="modal-thumbs" id="modal-thumbs"></div>
+        </div>
+
+        <div class="modal-kv" id="modal-kv"></div>
+
+        <p class="card-p" id="modal-story" style="color:var(--color-text);font-size:14.5px;line-height:1.82;"></p>
+
+        <details class="sw-fold" id="modal-tech-fold">
+          <summary>
+            <span data-i18n="modalTechTitle">Technical Architecture &amp; Verification Notes</span>
+            <svg class="ico sw-chevron" viewBox="0 0 24 24" aria-hidden="true" style="transition:transform 0.2s ease;"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="card-p" id="modal-tech" style="padding:0 18px 16px;"></p>
         </details>
       </div>
 
       <div class="modal-foot">
-        <button type="button" id="modal-close-btn" class="sw-btn sw-btn-secondary" style="height:40px;">Close</button>
+        <button type="button" class="sw-btn sw-btn-secondary" id="modal-close-btn" data-i18n="modalClose">Close</button>
       </div>
     </div>
   </div>
 
+  <!-- Full-Screen Image Lightbox (.glass-strong) -->
+  <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-resolution figure viewer" hidden>
+    <div class="lightbox-box glass-strong">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-foot">
+        <span id="lightbox-cap"></span>
+        <button type="button" class="sw-btn sw-btn-chip" id="lightbox-close" data-i18n="lightboxClose">Close (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
