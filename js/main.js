@@ -81,9 +81,10 @@
     try { localStorage.setItem("portfolio-theme", choice); } catch (e) {}
     paintThemeButtons(choice);
     var nextDark = resolveDark(choice);
-    var curDark = document.documentElement.classList.contains("dark");
+    var curDark = document.documentElement.getAttribute("data-theme") === "dark";
 
     var commit = function () {
+      document.documentElement.setAttribute("data-theme", nextDark ? "dark" : "light");
       document.documentElement.classList.toggle("dark", nextDark);
       renderRouteSvg();
     };
@@ -109,7 +110,9 @@
     var saved = "system";
     try { saved = localStorage.getItem("portfolio-theme") || "system"; } catch (e) {}
     paintThemeButtons(saved);
-    document.documentElement.classList.toggle("dark", resolveDark(saved));
+    var initDark = resolveDark(saved);
+    document.documentElement.setAttribute("data-theme", initDark ? "dark" : "light");
+    document.documentElement.classList.toggle("dark", initDark);
 
     if (themeSeg) {
       themeSeg.addEventListener("click", function (ev) {
@@ -123,6 +126,7 @@
         var cur = "system";
         try { cur = localStorage.getItem("portfolio-theme") || "system"; } catch (e) {}
         if (cur === "system") {
+          document.documentElement.setAttribute("data-theme", mediaDark.matches ? "dark" : "light");
           document.documentElement.classList.toggle("dark", mediaDark.matches);
           renderRouteSvg();
         }
@@ -1032,23 +1036,34 @@
   }
 
   function initScrollSpy() {
-    if (!window.IntersectionObserver) return;
-    var sections = ["top", "projects", "cw2-lab", "network", "vps-notes", "contact"];
-    var io = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) {
-        if (!entries[i].isIntersecting) continue;
-        var id = entries[i].target.id;
-        var links = document.querySelectorAll("[data-nav]");
-        for (var j = 0; j < links.length; j++) {
-          links[j].classList.toggle("is-active", links[j].getAttribute("data-nav") === id);
-        }
+    var sections = ["projects", "cw2-lab", "network", "vps-notes", "contact"];
+    var setNav = function (activeId) {
+      var links = document.querySelectorAll("[data-nav]");
+      for (var j = 0; j < links.length; j++) {
+        links[j].classList.toggle("is-active", links[j].getAttribute("data-nav") === activeId);
       }
-    }, { rootMargin: "-28% 0px -56% 0px", threshold: 0.05 });
-
-    sections.forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
+    };
+    var updateSpy = function () {
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (y < 220) {
+        setNav("top");
+        return;
+      }
+      var current = "projects";
+      for (var i = 0; i < sections.length; i++) {
+        var el = document.getElementById(sections[i]);
+        if (el && el.getBoundingClientRect().top <= 160) current = sections[i];
+      }
+      setNav(current);
+    };
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(function () { ticking = false; updateSpy(); });
+      }
+    }, { passive: true });
+    updateSpy();
   }
 
   /* ------------------------------------------------------------------------

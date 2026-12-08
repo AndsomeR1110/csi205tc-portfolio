@@ -155,16 +155,16 @@ window.PORTFOLIO_DATA = {
 
   flipPairs: [
     {
-      en: ["Before · Local TUN Fake-IP <1ms mirage", "Now · Dual-Vantage LA 0.66ms vs SH 306ms"],
-      zh: ["以前 · 本地透明代理 Fake-IP 测出假 <1ms", "现在 · 美西 0.66ms vs 上海 306ms 双节点实测"]
+      en: ["Before · TUN Fake-IP <1ms", "Now · LA 0.66ms vs SH 306ms"],
+      zh: ["以前 · 透明代理假 <1ms", "现在 · 美西 0.66ms vs 上海 306ms"]
     },
     {
-      en: ["Before · Untuned Wi-Fi Spark choked at 65s", "Now · NODE_LOCAL tuned 4-node cluster: 9.66s"],
-      zh: ["以前 · 没调优的无线 Spark 越加核越慢 (65s)", "现在 · 调优数据本地性后四机压进 9.66s (6.2×)"]
+      en: ["Before · Wi-Fi Spark 65s", "Now · NODE_LOCAL 9.66s (6.2×)"],
+      zh: ["以前 · 无线集群越加核越慢", "现在 · NODE_LOCAL 9.66s (6.2×)"]
     },
     {
-      en: ["Before · Generic blue template card soup", "Now · Sakura & Wisteria Mist v2 design tokens"],
-      zh: ["以前 · 生硬蓝白通用模板，空荡荡没画面", "现在 · 紫藤樱雾 v2 + 21 张实测图与动效"]
+      en: ["Before · Bare card template", "Now · Sakura v2 + 21 visuals"],
+      zh: ["以前 · 空荡蓝白通用模板", "现在 · 紫藤樱雾 v2 + 21 实测图"]
     }
   ],
 

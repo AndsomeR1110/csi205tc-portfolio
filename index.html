@@ -11,6 +11,7 @@
       try {
         var t = localStorage.getItem("portfolio-theme") || "system";
         var dark = t === "dark" || (t === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
         if (dark) document.documentElement.classList.add("dark");
         var lang = localStorage.getItem("portfolio-lang");
         if (lang === "zh") document.documentElement.lang = "zh-CN";
